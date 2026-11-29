@@ -106,7 +106,7 @@ The COVID fold, which opens 2020-01-29, is the single worst. With it, the mean d
 
 ### D3. The cost level decides the direction of the headline, so it has to be pre-registered from the CSE fee schedule
 
-> `[DECIDED 29 NOVEMBER 2026]` (a) to (c) adopted; written into note 07 Part 4A as A4. The primary cost is 112 bps per side. The sweep is 0, 50, 112, 137, 162 and 212 bps. Trade-count-equalised comparisons are reported, not deciding. The test span appears to sit under one equity rate: the 2025 cess order keeps 0.072% on the first Rs 100 million, and the 2024 brokerage change applies only at Rs 1 billion and above. The equity rate in the January 2023 cess order is still to be checked. (d), cost inside the objective, is split out as A8 and stays PENDING.
+> `[DECIDED 29 NOVEMBER 2026]` (a) to (c) adopted; written into note 07 Part 4A as A4. The primary cost is 112 bps per side. The sweep is 0, 50, 112, 137, 162 and 212 bps. Trade-count-equalised comparisons are reported, not deciding. The test span appears to sit under one equity rate: the 2025 cess order keeps 0.072% on the first Rs 100 million, and the 2024 brokerage change applies only at Rs 1 billion and above. The equity rate in the January 2023 cess order is still to be checked. (d), cost inside the objective, was split out as A8 and decided the same day (see below). `[CHECKED 29 NOVEMBER 2026]` The 2023 cess order's text could not be obtained, but CSE and broker guides list the equity cess at 0.072% inside the 1.12% total both before it and after the 2025 order, so the test span is treated as under one rate, with the residual risk named in note 07.
 
 **Evidence.**
 - The CSE publishes a transaction cost of 1.12% for equity transactions up to Rs 100 million, with effect from 27 June 2017, stepping down above that. That is 112 bps per side, before spread or impact.
@@ -127,6 +127,8 @@ So the answer to RQ1 flips inside the plausible cost range. The sweep is not a r
 - (d) A decision on C4, cost inside the decision objective (PoC Specification §6.5). The pilot is the strongest argument for it so far, and `Orchestrator.propose` already returns the hook. Building it after the pilot is a v2 amendment.
 
 ### D4. $L_t$: ratify the recipe deviation, and settle EDGE's role
+
+> `[DECIDED 29 NOVEMBER 2026]` As proposed; note 07 Part 4A, A2 ratified. $L_t$ is the equal-weight composite, with `L_pca` as robustness. EDGE and CHL are descriptive series under DC-38 only: out of the state vector, the agents and the cost model. C4's screening rule stands unchanged.
 
 **Evidence.** Pre-registration (note 07 Part 4, Research Gap (Final Statement), Research Matrices Status) defines $L_t$ as PC1 of Amihud, turnover ratio, zero-return frequency and the high-low range. The PoC deviated twice and records both deviations (fix 1):
 - The range was removed: built as a 20-day Parkinson range, it correlated at 1.0 with $V_t$.
@@ -166,6 +168,18 @@ The one stable liquidity effect is the coupling on $A_T$: removing it costs 0.02
 
 ### D6. The gap statement needs updating for post-cutoff work, and one claim conflicts with two review notes
 
+> `[CLOSED 29 NOVEMBER 2026, NOT PURSUED]` By decision: no further updates to the gap statement on the basis of literature or papers. Research Gap (Final Statement) and Contribution to Knowledge are not edited from this section, and the gap statement may instead change with implementation results.
+>
+> **Known and deliberately not acted on**, recorded so that nothing is dropped silently:
+> 1. Sub-gap 1 claim 4 ("No allocation system puts cost inside the objective") conflicts with the Guo et al. and FreQuant review notes. Under the project rule, the notes win where they conflict.
+> 2. Market Regime Council (arXiv 2605.24490, 2026) bears on the main gap's "nothing adapts influence to measured conditions" sentence.
+>
+> Both should be in view when the gap statement is next revised after implementation.
+>
+> **Moved to the deferred write-up list below**, because they come from the v2 design decisions, not from literature: the C4 restatement (A8), the C1 lineage sentence (A7), and the line 108 trust premise (D9 diagnostic).
+>
+> The rest of this section is kept as the record of what was found.
+
 **Post-cutoff literature.** The gap statement carries a 2026-03-09 cutoff and asks to be re-checked. A targeted check found one paper close to the main claim.
 
 **Market Regime Council** (Pei, Ge, Zheng and Cartlidge, arXiv 2605.24490, 2026):
@@ -193,9 +207,13 @@ Both are published instances of the $B_3$ class. That matters more now, since $B
 **Proposed.**
 - Add MRC to Prior Work Contrast and to the main-gap tables in Research Gap (Final Statement) and Contribution C1.
 - Restate line 108's trust premise as above.
+- `[ADDED 29 NOVEMBER 2026]` Restate Contribution C4 per A8. It becomes "a fee-aware, liquidity-conditioned execution layer, fitted on net return and shared across arms". The nonlinear depth-conditioned cost in Guo et al.'s transaction remainder factor and the participation-rate sweep move to future work, conditional on a validated spread measurement. This also removes the tension between C4 and its own screening rule.
+- Restate Contribution C1's FFORMA lineage sentence per A7: the loss changed, not the feature-to-weight map.
 - Restate the main gap in clause form, revisit the self-rated 4 / 5, and move the cutoff to 2026-11-27, stated as targeted.
 
 ### D7. Persistence: run PoC-B or formally descope C5
+
+> `[DECIDED 29 NOVEMBER 2026]` **Run it.** Pre-registered in PoC Specification Part 3, B.4, before any data was loaded. It has four arms on the source paper's Allocation 1: unscaled, the paper's 50-day EWMA, GARCH(1,1) and FIGARCH(1, $d$, 1), with the last two on the same 21-day forecast horizon. GARCH is added as a control, so the persistence claim rests on FIGARCH against GARCH. 10 bps is the primary cost. A reproduction gate comes first. Gate 0.1 (quantile AR(1) on $L_t$) is recorded as dropped. **Blocked on data:** this workspace cannot download market data, so daily adjusted closes for VTI, AGG and DBC and the VIX index level, 2006-01-01 to 2020-04-30, have to be supplied.
 
 PoC-B, the four-ETF reproduction that would turn Sub-gap 2 from a hypothesis into a result, has not been run. RQ3 was withdrawn on 24 October. In the pilot, removing $P_t$ moves $P$ by +0.0005, and the stability of $\hat d$ over rolling windows is not reported. Gate 0.1 (quantile AR(1) on $L_t$) was never run. **Proposed:** schedule PoC-B as a bounded task, or move C5 to future work in Contribution to Knowledge. Record Gate 0.1 as dropped either way.
 
@@ -226,6 +244,13 @@ Whichever is chosen goes into v2. It changes what SQ1 can claim more than any ot
 > *My reading:* the premise in Research Gap (Final Statement), that a thin market's price series is noisier and so deserves less trust, is not what the pilot shows for directional accuracy. $A_T$ is more accurate where and when liquidity is worse. That fits stale prices on thinly traded counters moving in predictable runs, which a technical agent can forecast but usually cannot trade at the stale price. If so, thinness raises apparent accuracy and raises cost at the same time, and a state vector with only the within-counter component cannot represent that trade-off. Fifteen clusters, so a direction, not a result.
 
 ### D10. The orchestrator's objective and penalty shape the result
+
+> `[DECIDED 29 NOVEMBER 2026]` Note 07 Part 4A, A7.
+> - State inputs are standardised on the training window. The before-and-after effect is reported from the first implementing run.
+> - The objective becomes the squared error of the combined view, with the same target, `LOSS_SCALE`, conviction scales, floor and parameters. *Reason:* FFORMA's weighted sum of individual losses equals the combined error plus the agents' weighted disagreement (the ambiguity decomposition, checked numerically). Minimising it therefore penalises disagreement and drives the fit to corners.
+> - An entropy-regularised form was not chosen, because it adds a second penalty to tune.
+> - $P_{v1}$ with the linear objective is reported beside $P_{v2}$.
+> - Deferred write-up item (see the list after Section 7): Contribution C1's FFORMA lineage sentence should note that the loss changed, not the feature-to-weight map.
 
 **Evidence** (second review, not re-run here).
 - The FFORMA objective is linear in the weights, so its optimum is a corner held back only by $\phi$ and the L2 penalty. $P$ puts more than 0.8 on one agent on 52% of rows. In the long-short run its combined forecast has a higher squared error than $B_1$'s (0.640 against 0.550).
@@ -324,11 +349,21 @@ Whichever is chosen goes into v2. It changes what SQ1 can claim more than any ot
 
 1. ~~D1 and D2 first.~~ Done 29 November: note 07 Part 4A. Every later decision goes into its amendments register.
 2. ~~D3 and D9 next.~~ Done 29 November: note 07 Part 4A, A4 and A6. C4 (cost inside the objective) is split out as A8 and still open.
-3. D4 and D10 as recorded design choices in v2 (D5 done 29 November, A5). D8 and the Section 3 table are corrections that need no decision.
-4. D6 before anything is written in the report. D7 scheduled or descoped.
+3. ~~D4, D5 and D10.~~ Done 29 November: note 07 Part 4A, A2, A5 and A7. A8 decided the same day: a shared fee-aware no-trade band widened by $\Lambda_t$. **Nothing is pending in note 07 Part 4A; it is ready to freeze** once the PoC implements A1 to A8, and before any confirmatory run. D8 and the Section 3 table are corrections that need no decision.
+4. ~~D6~~ closed 29 November, not pursued. ~~D7~~ decided 29 November: PoC-B runs, pre-registered in PoC Specification B.4, waiting on ETF data.
 5. The Section 5 masks and the two causality defects before the confirmatory run. Section 6 alongside the build.
 
 The agent set and the conditioning set remain provisional throughout, and the pilot does not change that.
+
+### Deferred write-up items, to revisit after implementation
+
+`[ADDED 29 NOVEMBER 2026]` These follow from the v2 design decisions, not from literature. They are held until implementation results are in, since the wording may change with them. No working document has been edited for them.
+
+| Item | Source | What would change |
+|---|---|---|
+| Contribution C4 | A8 | From "depth-conditioned execution cost inside the allocation objective" to a fee-aware, liquidity-conditioned execution layer shared across arms; the nonlinear cost curve and the participation sweep become future work |
+| Contribution C1, FFORMA lineage | A7 | The loss changed (combined squared error); the feature-to-weight map did not |
+| Research Gap (Final Statement) line 108, the trust premise | D9 diagnostic | "Thin means noisier, so trust less" restated as a hypothesis the confirmatory run tests, since on the pilot $A_T$'s directional accuracy was higher where liquidity was worse |
 
 ---
 

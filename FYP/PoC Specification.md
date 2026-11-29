@@ -159,6 +159,48 @@ The re-levering schedule then follows the forecast path. **Variance says how bad
 | Behaviour when $\hat{d}$ estimation is unstable | Yes, with the per-regime fallback |
 | **A null result, if that is what happens** | **Yes.** [[29-09-2026]] §11.5: *record failure if no improvement occurs — do not hide it* |
 
+### B.4 Pre-registration, before the data is loaded
+
+`[ADDED 29 NOVEMBER 2026]` PoC-B is to be run (closure note D7, decided 29 November). Nothing below has been seen against data: the ETF prices are not yet in the workspace. Everything is fixed now so that the result cannot steer the design.
+
+**Data.** Daily adjusted closes for VTI, AGG and DBC, plus the CBOE VIX index level, from 2006-01-01 to 2020-04-30, from one stated source. Fit and warm-up run from 2006 to 2010; the test runs from 2011-01-03 to 2020-04-30, as in the source paper.
+
+**The VIX caveat.** The source paper's fourth asset is the VIX *index*, which cannot be traded. The reproduction uses it as the paper did, because the target is the paper's number. A robustness run drops it and uses the three tradable ETFs, renormalised to equal thirds.
+
+**Arms.** Each arm is the paper's Allocation 1: 25/25/25/25, rebalanced annually, each sleeve scaled daily by $\sigma_{\text{tgt}} / \hat\sigma_{i,t-1}$ with $\sigma_{\text{tgt}} = 0.10$. Only $\hat\sigma$ changes between arms.
+
+| Arm | $\hat\sigma_{i,t-1}$ | Purpose |
+|---|---|---|
+| U | None (unscaled) | Reproduction target, Sharpe 0.929 |
+| E | 50-day EWMA standard deviation (span 50), the paper's estimator | Reproduction target, Sharpe 1.526 |
+| G | GARCH(1,1): the mean of the 1- to 21-day-ahead variance forecasts, square-rooted | **Control.** Mean-reverting volatility with geometric shock decay |
+| F | FIGARCH(1, $d$, 1): the same 21-day mean of the forecasts | **Proposal.** Hyperbolic shock decay, $\psi_k \sim k^{d-1}$ |
+
+**Why G is there.** F against E alone would mix two effects: any mean-reverting variance forecast, and long memory specifically. The persistence claim in Sub-gap 2 is about the second, so it rests on **F against G**. F against E is reported but does not decide.
+
+**Estimation.** Per asset, on a rolling 1,250-day window, refitted every 21 trading days. Parameters are held between refits while the variance recursion runs daily on returns up to $t - 1$, using the `arch` package with Student-t innovations. If a fit fails to converge, or gives $\hat d \notin (0, 1)$, the last valid fit is kept, and every fallback is counted and reported. This is the "behaviour when $\hat d$ is unstable" row of B.3.
+
+**Costs.** 0, 1 and 10 bps on post-scaling turnover, as in the source. **10 bps is primary for the decision**, because the source shows 1 bps flatters daily-rebalanced designs.
+
+**Reproduction gate (B.1).** The reproduction passes if U and E land within 0.15 of 0.929 and 1.526, and E's uplift over U is at least half the published 0.597. If the gate fails, the outcome is reported as a failed reproduction, and F and G are reported only as exploratory.
+
+**Decision rule for Sub-gap 2.** At 10 bps over the test period, two conditions:
+1. F's annualised Sharpe exceeds G's.
+2. A paired stationary bootstrap of the Sharpe difference (mean block 20, 2,000 draws, the same procedure as the main experiment) gives $p < 0.05$.
+
+If both hold, Sub-gap 2 becomes a result on this setup. Otherwise it is reported as a null on this setup, and C5 stays a hypothesis. *Stated before the run:* about 2,350 test days with one sharp crisis make a significant Sharpe difference unlikely unless the effect is large. A null here would mean "not detected on this sample", not "long memory does not matter".
+
+**Reported alongside.**
+- Maximum drawdown.
+- Days from trough to recovery after the five largest drawdowns in the test period, including February to March 2020.
+- Each arm's exposure path for 60 days after each of those shocks. This is the direct test of "persistence says how long".
+- Realised volatility against the 10% target.
+- Turnover.
+- The rolling $\hat d$ path per asset, with its standard errors.
+- The three-ETF robustness run.
+
+**What it does not claim.** Nothing here transfers to the CSE automatically. A positive result shows that persistence-aware re-levering beats a geometric-decay control on the source paper's own liquid US setup. The CSE version would be a separate experiment.
+
 ---
 
 ## Part 4. The data layer

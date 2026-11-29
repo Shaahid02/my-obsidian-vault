@@ -198,7 +198,7 @@ The 10th-percentile counter carries **1,081 trading days**, less than one traini
 ## Part 4A. Pre-registration v2, after the pilot
 
 > [!IMPORTANT]
-> `[ADDED 29 NOVEMBER 2026]` Opened because the 15-counter PoC run has been executed and its results seen, under both position rules. Every change from Part 4 made after that point is listed in the amendments register below, with its date, its reason, and whether a pilot result was seen before it was decided. Decided on 29 November: the pilot and confirmatory split, including every reporting commitment below ([[Pre-Implementation Research Closure 2026-11-27]] D1), the v2 decision rule (D2), the cost specification (D3), the two-component liquidity state (D9), and the abstention rules (D5). Rows marked **PENDING** must be resolved, and this block frozen with a date, **before any confirmatory run**. Part 4 is v1 and stays as written.
+> `[ADDED 29 NOVEMBER 2026]` Opened because the 15-counter PoC run has been executed and its results seen, under both position rules. Every change from Part 4 made after that point is listed in the amendments register below, with its date, its reason, and whether a pilot result was seen before it was decided. Decided on 29 November: the pilot and confirmatory split, including every reporting commitment below ([[Pre-Implementation Research Closure 2026-11-27]] D1), the v2 decision rule (D2), the cost specification (D3), the two-component liquidity state (D9), the abstention rules (D5), the $L_t$ recipe and the role of EDGE (D4), the orchestrator's objective and inputs (D10), and the execution layer (A8). Rows marked **PENDING** must be resolved, and this block frozen with a date, **before any confirmatory run**. Part 4 is v1 and stays as written.
 
 ### Pilot and confirmatory runs
 
@@ -216,19 +216,19 @@ The 10th-percentile counter carries **1,081 trading days**, less than one traini
 | # | Change from v1 | Date | Status | Reason | Pilot seen before the decision? |
 |---|---|---|---|---|---|
 | A1 | Positions are long-only, $\max(\text{view}, 0)$. The view stays signed for hit rate and MCC | 24 Nov 2026 | Decided; implemented (fyp-poc fix 14) | Regulated short selling through stock borrowing and lending started on the CSE on 6 November 2023, for eligible counters only, while the test span starts 2017-12-28. Part 4 did not define a position rule | **Yes.** Adopted after a probe showed it reorders the arms in $P$'s favour (fyp-poc FIXES.md, disclosure under fix 14) |
-| A2 | $L_t$ is the equal-weighted mean of signed, expanding-z-scored Amihud, turnover ratio and zero-return frequency. The high-low range is removed. PC1 is kept as `L_pca` for robustness | 23 to 24 Nov 2026 | Implemented (fix 1). **Ratification PENDING** (closure note D4) | The range input correlated at 1.0 with $V_t$; PC1 loaded an input with the wrong sign on 389 of 1,495 refits | Yes |
+| A2 | $L_t$ is the equal-weighted mean of signed, expanding-z-scored Amihud, turnover ratio and zero-return frequency. The high-low range is removed. PC1 is kept as `L_pca` for robustness | 23 to 24 Nov 2026 | Implemented (fix 1). **Ratified 29 Nov 2026** (closure note D4), with EDGE and CHL kept out of the state vector, see below | The range input correlated at 1.0 with $V_t$; PC1 loaded an input with the wrong sign on 389 of 1,495 refits | Yes |
 | A3 | Decision rule replaced by the v2 rule below | 29 Nov 2026 | **Decided** | The v1 margin could not be met by an effect that would plausibly occur, see below | Yes |
 | A4 | Cost: the statutory CSE fee of 112 bps per side, per unit of position change, is the primary cost. A sweep is reported; trade-count-equalised comparisons are reported. Details below | 29 Nov 2026 | **Decided** | At 50 bps, the pilot's primary, the direction of $P$ against $B_1$ reverses inside the plausible cost range: every arm breaks even between 57 and 67 bps per side | Yes |
-| A8 | Cost inside the decision objective (C4, PoC Specification §6.5) | | **PENDING** | Split out of A4: building it is a design change, not a cost assumption | |
+| A8 | A shared, fee-aware no-trade band, widened by liquidity level $\Lambda_t$, applied identically to every arm. It replaces the full C4 form (nonlinear depth-conditioned cost and participation sweep), which moves to future work. Details below | 29 Nov 2026 | **Decided** | At the statutory fee every arm's gross return is consumed by trading; SQ1's execution half had no mechanism to answer it; the full C4 form needs spread or impact inputs that A2's screening rule excludes | Yes |
 | A5 | $A_V$ and $A_L$ gain abstention rules, on the same principle as $A_T$'s: abstain when the agent does no better than its own naive benchmark. $A_T$'s $U2 \ge 1$ is unchanged. Details below | 29 Nov 2026 | **Decided** | Only $A_T$ could abstain, so coverage was 1.000 in every arm, the exposure policy never applied, and C3 was untested beyond one agent | Yes |
 | A6 | The liquidity state has two components: $L_t$, the within-counter deviation as in A2, plus a new as-of cross-sectional level $\Lambda_t$. Details below | 29 Nov 2026 | **Decided** | $L_t$ is z-scored within each counter, so it cannot separate thin counters from liquid ones under a pooled fit (correlation of trading frequency with mean $L_t$: −0.37 on the pilot). SQ1's execution half and the cost channel depend on the level | Yes, including a development diagnostic on $A_T$'s accuracy (closure note D9) |
-| A7 | Standardising the state inputs before the L2 penalty; the form of the FFORMA objective | | **PENDING** (D10) | | |
+| A7 | State inputs standardised before the L2 penalty; the orchestrator fitted on the squared error of the combined view instead of FFORMA's weighted sum of individual losses. Details below | 29 Nov 2026 | **Decided** | Unstandardised inputs were penalised unequally; the linear objective drove $P$ to corners, putting more than 0.8 on one agent on 52% of rows | Yes |
 
 ### The cost specification (A4)
 
 - **Primary cost: 112 bps per side**, charged on every unit of position change. It is the CSE's published equity transaction cost of 1.12% for transactions up to Rs 100 million, in force since 27 June 2017 (brokerage 0.640%, CSE 0.084%, CDS 0.024%, SEC cess 0.072%, share transaction levy 0.30%). The position sizes in this experiment sit below the Rs 100 million step-down. This is a floor: it carries no spread and no market impact.
-- **The schedule is dated, but the test span sits under one rate.** Every test day falls after 27 June 2017. The cess order effective 1 August 2025 keeps 0.072% on the first Rs 100 million of a rupee share trade, and the 31 March 2024 change, which made brokerage negotiable, applies only to transactions of Rs 1 billion and above. What still has to be checked before freezing: the equity rate in the cess order of 26 January 2023 (Gazette Extraordinary 2316/32), which I have not been able to read. Costs enter only the test-window P&L, so the pre-June-2017 schedule (0.82% total after the levy was removed, per press reports) is needed only if A8 brings cost into training.
-- **The sweep, reported but not deciding:** 0 bps (gross), 50 bps (the pilot's primary, kept for comparability), 112 bps (primary), and 137, 162 and 212 bps, which add 25, 50 and 100 bps to the statutory floor as stand-ins for spread and impact. A per-counter spread estimate from EDGE or CHL is not used as a cost input while closure-note D4 is open, because of the screening rule in Contribution C4.
+- **The schedule is dated, but the test span sits under one rate.** Every test day falls after 27 June 2017. The cess order effective 1 August 2025 keeps 0.072% on the first Rs 100 million of a rupee share trade, and the 31 March 2024 change, which made brokerage negotiable, applies only to transactions of Rs 1 billion and above. `[CHECKED 29 NOVEMBER 2026]` The cess order of 26 January 2023 (Gazette Extraordinary 2316/32) could not be obtained, but the equity rate is the same on both sides of it: the CSE's investor guide lists SEC cess at 0.072% inside the 1.12% total, and so do the 2025 gazette and current broker guides. I treat the test span as under one equity rate. The residual risk, a temporary change between January 2023 and August 2025, is named here rather than assumed away. Costs enter only the test-window P&L, so the pre-June-2017 schedule (0.82% total after the levy was removed, per press reports) is needed only if A8 brings cost into training.
+- **The sweep, reported but not deciding:** 0 bps (gross), 50 bps (the pilot's primary, kept for comparability), 112 bps (primary), and 137, 162 and 212 bps, which add 25, 50 and 100 bps to the statutory floor as stand-ins for spread and impact. A per-counter spread estimate from EDGE or CHL is not used as a cost input: under A2 both are descriptive series only, because of the screening rule in Contribution C4.
 - **Trade-count equalisation, reported alongside.** Note 14 commits to comparing arms at equal trading. The higher-turnover arm is passed through a no-trade band on position changes. The band's width is chosen on each training window so that the arm's training-window turnover matches $B_1$'s, then frozen for the test window. The A3 decision is taken on the unequalised comparison, because how much an arm trades is part of what it chooses, and the cost charges for it. The equalised comparison shows whether an edge comes from direction or from trading.
 
 ### The liquidity state (A6)
@@ -271,6 +271,71 @@ The 10th-percentile counter carries **1,081 trading days**, less than one traini
 - No agent would be `ok` on 8.4% of rows with evidence, so the hold policy now matters, and the C3 evaluation of abstention economics has rows to work on.
 
 These are descriptions of how often the rules fire, not results, and they are not used to tune the rules.
+
+### The $L_t$ recipe and the spread series (A2, ratified)
+
+- **$L_t$** is the equal-weighted mean of signed, expanding-z-scored Amihud, turnover ratio and zero-return frequency (asinh de-skewed, as in fix 1). The rolling-PC1 composite `L_pca` is reported as robustness on every run. $\tau_t$ stays a candidate, not a member.
+- **EDGE and CHL** are computed under DC-38 as descriptive series and reported, but they enter neither the state vector, nor any agent, nor the cost model. This keeps the screening rule in Contribution C4 true: a measurement whose output cannot be checked against anything observable on this market is not adopted as an input. The PoC config's note naming them as candidate $L_t$ inputs is withdrawn.
+
+### The orchestrator's objective and inputs (A7)
+
+**1. State inputs are standardised.** Each input in $x_t$ ($L_t$, $\Lambda_t$, $V_t$, $P_t$) is centred and scaled by its training-window mean and standard deviation, then frozen for the test window, the same treatment fix 12 gave $A_T$'s features.
+- *Why:* the L2 penalty acts on coefficient size, so inputs with training standard deviations of 1.05 ($L$), 0.24 ($V$) and 0.14 ($P$) were penalised unequally.
+- *Size of the effect:* in the second review's long-short probe, standardising moved $O$ from −0.109 to +0.109 and $P$ from −0.231 to −0.209. Part of the pilot's oracle gap is therefore an artefact of the penalty.
+- *Status:* a correctness fix, declared because it changes results. Its before-and-after effect on the pilot is reported from the first run that implements it, before the confirmatory run.
+
+**2. The objective is the squared error of the combined view.** v1, the FFORMA form used in the pilot, minimises $\sum_t \sum_i w_{i,t}\, \ell_{i,t} + \lambda \lVert\theta\rVert^2$ with $\ell_{i,t} = (\tilde s_{i,t} - \tilde y_t)^2$, where $\tilde s$ is each agent's conviction-rescaled signal and $\tilde y_t = \mathrm{clip}(r_{t+1}/0.02, -1, 1)$. v2 minimises
+
+$$\sum_t \Big( \sum_i w_{i,t}\, \tilde s_{i,t} - \tilde y_t \Big)^2 + \lambda \lVert\theta\rVert^2$$
+
+with the same target, the same `LOSS_SCALE` of 0.02, the same conviction scales, the same floor $\phi$, the same abstention routing and the same parameters.
+
+**Why this form.** The weighted sum of individual losses splits exactly into the combined forecast's error plus the agents' weighted disagreement:
+
+$$\sum_i w_i (\tilde s_i - \tilde y)^2 = \Big(\sum_i w_i \tilde s_i - \tilde y\Big)^2 + \sum_i w_i (\tilde s_i - \bar s_w)^2, \qquad \bar s_w = \sum_i w_i \tilde s_i$$
+
+(the ambiguity decomposition). Minimising the left-hand side therefore penalises disagreement between agents. That penalty vanishes only when all the weight sits on one agent, so the v1 fit was pulled towards corners: on the pilot, $P$ put more than 0.8 on one agent on 52% of rows, and its combined forecast had a higher squared error than $B_1$'s (0.640 against 0.550, long-short, seed 0). v2 scores the quantity the decision actually uses, the combined view. It also keeps the diversification that equal weighting gets for free, which is the forecast-combination literature's reason $B_1$ is hard to beat.
+
+**Why not the alternatives.** An entropy-regularised objective would also pull weights off the corners, but it adds a second penalty strength to tune beside $\lambda$, which the pilot has already been seen against. Keeping v1's linear form unchanged in v2 would record a known artefact as the method.
+
+**What the change costs the lineage.** FFORMA remains the ancestor of the feature-to-weight map, $w_{i,t} = \mathrm{softmax}$ of a linear score in state features. What changes is the loss it is trained on, from FFORMA's weighted average of individual losses to the loss of the combination. Contribution C1's lineage sentence should say so.
+
+**Reported.** $P_{v1}$, with the linear objective, unstandardised inputs and `L_pca`, sits beside $P_{v2}$ on every run (reporting commitment 1), so the effect of A7 is visible on the confirmatory set. `LOSS_SCALE` keeps its value of 0.02, and a sweep of it is reported as robustness, since it sets the target scale in both objectives and has not yet been swept.
+
+### The execution layer (A8)
+
+**What it is.** A rule between the arm's target position and the position actually held. On each row, $v_{i,t} = \max(\text{view}, 0)$ is the arm's target and $p_{i,t-1}$ yesterday's position. The position held is
+
+$$p_{i,t} = \mathrm{clip}\big(p_{i,t-1},\; v_{i,t} - h_{i,t},\; v_{i,t} + h_{i,t}\big), \qquad h_{i,t} = h_0\,\big(1 + \kappa\,\tilde\Lambda_{i,t}\big), \qquad \tilde\Lambda_{i,t} = \Lambda_{i,t} + 0.5 \in [0, 1]$$
+
+then floored at 0 and capped at 1.
+- **Inside the band, nothing trades.** If yesterday's position is within $h$ of today's target, it is held.
+- **Outside the band, the position moves only to the band's edge**, not all the way to the target. This is the standard shape of the optimal policy under proportional costs.
+- **The band is wider on thinner counters** when $\kappa > 0$.
+- On rows where the system abstains, the position is held, as before (A5).
+
+**How it is fitted, and why identically for every arm.** $h_0$ and $\kappa$ are chosen once per fold by grid search, maximising net return at the primary cost of 112 bps (A4) on **$B_1$'s training-window positions**, then frozen and applied unchanged to all five arms in the test window.
+- *Why $B_1$:* it is the one arm with no fitted weights, so its training-window positions are not in-sample fits.
+- *Why one band for every arm:* the execution layer is then byte-identical across arms. P against $B_1$ still differs only in the weighting, which is what A3 decides on and what the fairness rule in PoC Specification Part 7 requires.
+- *Pre-registered grids:* $h_0 \in \{0, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30\}$ and $\kappa \in \{0, 0.5, 1, 2, 4\}$. $h_0 = 0$ reproduces the pilot's behaviour, and $\kappa = 0$ gives a band that ignores liquidity. Both are inside the search, so neither is assumed away.
+- *Ties:* broken toward the smaller $h_0$, then the smaller $\kappa$.
+
+**Why this form, against the alternatives considered on 29 November.**
+- Every input can be checked: the published fee, and traded-volume ranks through $\Lambda_t$. No spread or impact estimate enters, so the C4 screening rule and A2 stand.
+- The fee is inside the fitted objective, because the band is chosen on net return at 112 bps. Cost is not merely deducted after the decision.
+- Leaving execution unchanged would have left SQ1's execution half without a mechanism.
+- The full C4 form (a nonlinear depth-conditioned cost substituted into Guo et al.'s transaction remainder factor, plus a participation-rate sweep) would need an impact or spread input the screening rule excludes, and a rupee book size the equal-capital book does not have. It moves to future work, with the §6.5 hook kept.
+
+**What it answers.** The fitted $\kappa$ across the 16 folds is SQ1's execution result. Consistently positive means the system should trade less as the book thins; zero or unstable means the depth conditioning adds nothing at the fee level. Either is reportable.
+
+**What is reported.**
+- Every arm with and without the band. This is the "$P - \text{CostObjective}$" ablation of PoC Specification §8.1, run for all arms.
+- The fitted $(h_0, \kappa)$ per fold.
+- Turnover, exposure time and holding period with and without the band.
+- As robustness, bands fitted separately on each arm's own training positions.
+- **The A3 decision is taken on the banded arms**, since that is the system as built under v2. The unbanded comparison is reported beside it, and $P_{v1}$, as run in the pilot, has no band. The execution layer adds two parameters per fold, shared by every arm; $P$'s weighting still has 13.
+
+**What changes in the claims.** Contribution C4 is restated from "depth-conditioned execution cost inside the allocation objective" to **a fee-aware, liquidity-conditioned execution layer, fitted on net return and shared across arms**. The nonlinear cost curve and the participation sweep are recorded as future work, conditional on a validated spread measurement for this market. The wording change is deferred until implementation results are in (closure note, deferred write-up items); Contribution to Knowledge is not edited now.
 
 Unchanged from v1 and not amendments: $\phi = 0.05$ as the primary floor, abstained days held at the existing position, and the Parkinson volatility estimator (Part 4 table).
 
@@ -328,7 +393,7 @@ This is the table the 11 October gate asked for, and the one slide 7 and slide 1
 |---|---|---|---|---|
 | Influence is fixed at design time, and in most reviewed systems there is no weight object to vary | MRQ | O2, O3, O4 | FR2, FR4, FR5, MAI1, MAI4 | A2, A4, five-arm table, per-input ablations |
 | Liquidity governs both what a trade costs and how far a price-derived signal can be trusted | SQ1 | O3, O4 | FR6, FR9, DR4, MAI6 | A3 sensitivity, the two separating ablations |
-| Persistence is measured in the local literature and consumed by nothing | Sub-hypothesis under MRQ | O3 | DR7, MAI5 | The $P_t$ ablation. The reproduction experiment is pre-registered rather than run |
+| Persistence is measured in the local literature and consumed by nothing | Sub-hypothesis under MRQ | O3 | DR7, MAI5 | The $P_t$ ablation. `[29 NOVEMBER 2026]` The reproduction experiment (PoC-B) is to be run, pre-registered in [[PoC Specification]] Part 3, B.4, with FIGARCH against a GARCH control |
 | Confidence is declared in reviewed systems and not computed with, and comparability across unlike architectures is unresolved | SQ2 | O2 | MAI1, MAI2, MAI3 | Per-agent calibration curves, the $C_{i,t}$ ablation |
 | Backtests on this market have run without point-in-time control | MRQ | O1 | FR1, DR6, NFR1 | Cursor violation raises, documented in the run log |
 | No CSE baseline set exists under a defensible protocol | MRQ | O6 | DR1 to DR5, NFR3, NFR5 | The baseline set itself, with the screen reported as a statistic |
@@ -358,10 +423,13 @@ This is the table the 11 October gate asked for, and the one slide 7 and slide 1
 | Cost | A4: 112 bps per side, the statutory CSE fee, is primary; a sweep from 0 to 212 bps is reported; trade-count-equalised comparisons are reported. Part 4A |
 | Liquidity state | A6: within-counter $L_t$ plus an as-of cross-sectional level $\Lambda_t$; the coupling on $A_T$ stays on $L_t$. SQ1's wording is unchanged. Part 4A |
 | Abstention | A5: every agent abstains when no better than its own naive benchmark over a trailing window; $A_T$'s $U2 \ge 1$ is unchanged. $\phi = 0.05$ and hold confirmed as the v1 values. Part 4A |
+| $L_t$ recipe and spread series | A2 ratified: equal-weight $L_t$, `L_pca` as robustness; EDGE and CHL descriptive only. Part 4A |
+| Orchestrator objective and inputs | A7: state inputs standardised on the training window; fitted on the squared error of the combined view. Part 4A |
+| Execution | A8: a shared fee-aware no-trade band widened by $\Lambda_t$, fitted per fold on $B_1$'s training positions at 112 bps, applied identically to all arms. The full C4 form moves to future work. Part 4A |
 
 ### Still open
 
-Two amendments in Part 4A (A7 and A8), plus the ratification of A2 and the 2023 cess check under A4. All must be resolved and the block frozen before the confirmatory run. One consistency item is carried forward, in Part 7.
+**No amendment is pending.** Part 4A is ready to freeze: add the date to its header once the PoC implements A1 to A8, and before any confirmatory run. One consistency item is carried forward, in Part 7. All must be resolved and the block frozen before the confirmatory run. One consistency item is carried forward, in Part 7.
 
 ---
 
