@@ -77,6 +77,8 @@ The COVID fold, which opens 2020-01-29, is the single worst. With it, the mean d
 
 ### D1. Declare a pre-registration v2 before the full run
 
+> `[DECIDED 29 NOVEMBER 2026]` (a) to (e) adopted as one package. Written into [[07 Research Questions, Aim and Objectives]] Part 4A: pilot and confirmatory table, the 218-security confirmatory list, amendments register A1 to A7 (A4 to A7 and the ratification of A2 still PENDING), and the reporting commitments.
+
 **Evidence.** The pilot has been run and seen, in both position rules. Fix 14, long-only, was adopted after a probe. The vault's pre-registration does not define the position rule at all: I found no long-only, long-short or short-selling rule in note 07, note 14 or the PoC Specification. *Market fact:* the CSE launched regulated short selling through stock borrowing and lending with effect from 6 November 2023, and only for listed companies meeting liquidity criteria. Short positions were therefore unavailable for most of the test span and restricted after it. Long-only has a reason independent of the probe, but the decision still post-dates it.
 
 **The problem.** The full-universe run reuses the same 16 time windows. It is out of sample in the cross-section only, and CSE counters co-move, so the dev result is partly informative about the full result.
@@ -92,11 +94,19 @@ The COVID fold, which opens 2020-01-29, is the single worst. With it, the mean d
 
 **Evidence** (*recomputed*). The rule needs $\mathrm{median}_k(\Delta_k) > \mathrm{IQR}(R_{B_1,k})$. On the long-only pilot, $\mathrm{IQR}(R_{B_1,k}) = 0.486$, 3.1 times $B_1$'s own mean net return per fold. As a daily effect that is $0.486 / 125 = 3.9 \times 10^{-3}$, against a HAC standard error of $1.329 \times 10^{-4} / 0.196 = 6.8 \times 10^{-4}$: the margin needs about 5.7 standard errors, where the significance half needs about two. This is approximate, since the rule uses the median and the test uses the mean.
 
-**My reading.** $B_1$'s fold-to-fold IQR is mostly common market variation across six-month windows, shared by both arms. It is therefore the wrong scale for a paired difference, and it does not shrink with more counters. The IQR of the paired deltas is 0.177, a scale that fits the comparison. Under it the pilot still fails (median 0.063). So the choice does not rescue this result, which makes it a clean decision to take now. The supervisor raised the rule as High on 2 November.
+**My reading.** $B_1$'s fold-to-fold IQR is mostly common market variation across six-month windows, shared by both arms. It is therefore the wrong scale for a paired difference, and it does not shrink with more counters. The IQR of the paired deltas is 0.177. Under it the pilot still fails (median 0.063). So the choice does not rescue this result, which makes it a clean decision to take now. The supervisor raised the rule as High on 2 November.
 
 **Options.** Keep the rule and report its power; scale the margin to the IQR of the paired deltas; or use a fixed economic margin. Any of these goes into D1's v2 block.
 
+> `[DECIDED 29 NOVEMBER 2026]` **Fixed economic margin**, written into note 07 Part 4A as amendment A3. $P$ must beat $B_1$ by at least $\delta = 1.12\%$ a year in annualised excess net return on an equal-capital book: the daily mean per active counter, positions in $[0, 1]$, $P$ averaged over seeds. The HAC and stationary-bootstrap tests must also give $p < 0.05$. $\delta$ equals the CSE's statutory one-way fee, so it is set from the market, not from the pilot.
+>
+> **Correction to this note.** The 27 November version called the paired-delta IQR "a scale that fits the comparison". It does not. For roughly normal deltas, $\mathrm{median}(\Delta_k) > \mathrm{IQR}(\Delta_k)$ needs a per-fold effect above 1.35 standard deviations: a fold-level $t$ of about 5.4 over 16 folds, with no economic content. That is why it was not chosen.
+>
+> **Power** (*recomputed*): pilot HAC SE 1.34% a year at 11.7 active counters per day; pairwise correlation of per-counter differences 0.04; projected confirmatory SE about 0.86% a year; minimum detectable effect at 80% power about 2.4% a year. The pilot under the v2 rule: +0.13% a year (95% CI −2.50 to +2.77, $p$ 0.92) at 50 bps, and −4.02% a year ($p$ 0.005) at 112 bps. FAIL at both, the same verdict as v1.
+
 ### D3. The cost level decides the direction of the headline, so it has to be pre-registered from the CSE fee schedule
+
+> `[DECIDED 29 NOVEMBER 2026]` (a) to (c) adopted; written into note 07 Part 4A as A4. The primary cost is 112 bps per side. The sweep is 0, 50, 112, 137, 162 and 212 bps. Trade-count-equalised comparisons are reported, not deciding. The test span appears to sit under one equity rate: the 2025 cess order keeps 0.072% on the first Rs 100 million, and the 2024 brokerage change applies only at Rs 1 billion and above. The equity rate in the January 2023 cess order is still to be checked. (d), cost inside the objective, is split out as A8 and stays PENDING.
 
 **Evidence.**
 - The CSE publishes a transaction cost of 1.12% for equity transactions up to Rs 100 million, with effect from 27 June 2017, stepping down above that. That is 112 bps per side, before spread or impact.
@@ -173,8 +183,11 @@ Both are published instances of the $B_3$ class. That matters more now, since $B
 
 **Conflict with review notes.** Research Gap (Final Statement), Sub-gap 1 claim 4 reads "No allocation system puts cost inside the objective. Every one deducts it afterwards." The Guo et al. note records the cost term entering the objective linearly, and the FreQuant note records fee-adjusted rewards. The notes win. What survives: in the reviewed set, cost enters objectives as a constant rate, and I have not found a state- or depth-dependent cost inside an allocation objective. Contribution C4 already says this; the gap statement contradicts it.
 
+**A premise the pilot does not support** (`[ADDED 29 NOVEMBER 2026]`, from the D9 diagnostic). Research Gap (Final Statement) line 108 argues "one measurement, two uses": in a thin market the price series feeding $A_T$ is noisier, so liquidity should lower trust in it. On the pilot, $A_T$'s directional accuracy is higher on thinner counters and on days liquidity is worse than usual (15 counters, development data). The "two uses" argument can stand, but its trust half should be restated as a hypothesis to be tested, not a mechanism to be assumed, and scoped: thinness may raise apparent accuracy through stale-price runs while lowering what can be traded at that price. The confirmatory run's $A_T$ hit rate by $L_t$ and $\Lambda_t$ tercile (note 07 Part 4A, A6) is the test.
+
 **Proposed.**
 - Add MRC to Prior Work Contrast and to the main-gap tables in Research Gap (Final Statement) and Contribution C1.
+- Restate line 108's trust premise as above.
 - Restate the main gap in clause form, revisit the self-rated 4 / 5, and move the cutoff to 2026-11-27, stated as targeted.
 
 ### D7. Persistence: run PoC-B or formally descope C5
@@ -187,6 +200,8 @@ DC-41 (6 November) makes price-only `adj_close` against the ASPI primary, with `
 
 ### D9. $L_t$ measures "less liquid than usual for this counter", not "thin"
 
+> `[DECIDED 29 NOVEMBER 2026]` Both components; written into note 07 Part 4A as A6. $L_t$ stays as the within-counter deviation and keeps the coupling on $A_T$. A new as-of cross-sectional level $\Lambda_t$ is the mean percentile rank of the three liquidity inputs over a trailing 250-day window, across every equity security with at least 60 traded days in that window, centred to $[-0.5, 0.5]$. It enters $x_t$ as a fifth regressor, taking $P$ from 11 to 13 parameters. SQ1's wording is unchanged.
+
 **Evidence** (from the PoC's second review, *recomputed*). $L_t$ is z-scored within each counter's own expanding history. Across the 15 dev counters, the correlation between trading frequency and mean $L_t$ is −0.37. HUNT, traded on 61% of days, averages −0.21; SFIN, traded on 99%, averages the same −0.21. The orchestrator is fitted pooled across counters.
 
 **Why it is a research decision.** Research Gap (Final Statement) and SQ1 argue about thin counters: weight the price-derived agent down where the book is thin. The state variable as built mostly measures time variation inside a counter. Read as it stands, the pilot tests "is this counter quieter than its own normal", which is a different question.
@@ -197,6 +212,13 @@ DC-41 (6 November) makes price-only `adj_close` against the ASPI primary, with `
 - Condition on the float-adjusted stratum, which DC-36 already builds, though it uses whole-sample medians and would need an as-of version.
 
 Whichever is chosen goes into v2. It changes what SQ1 can claim more than any other open item.
+
+> `[DIAGNOSTIC, 29 NOVEMBER 2026]` Pilot data, development use only. This is $A_T$'s directional hit rate on its voting and abstaining rows (25,536 scored rows, 15 counters), against the next traded close:
+> - **By within-counter $L_t$ tercile:** 0.530 when more liquid than usual, 0.546 mid, 0.553 when less liquid than usual.
+> - **By as-of liquidity level:** the trailing 250-day traded fraction, in terciles: 0.556 thin, 0.546 mid, 0.527 liquid.
+> - **Linear probability model with both standardised, standard errors clustered by counter:** within-counter deviation +1.1 points per SD (SE 0.3); level −0.7 points per SD (SE 0.4). The two correlate at −0.10.
+>
+> *My reading:* the premise in Research Gap (Final Statement), that a thin market's price series is noisier and so deserves less trust, is not what the pilot shows for directional accuracy. $A_T$ is more accurate where and when liquidity is worse. That fits stale prices on thinly traded counters moving in predictable runs, which a technical agent can forecast but usually cannot trade at the stale price. If so, thinness raises apparent accuracy and raises cost at the same time, and a state vector with only the within-counter component cannot represent that trade-off. Fifteen clusters, so a direction, not a result.
 
 ### D10. The orchestrator's objective and penalty shape the result
 
@@ -295,8 +317,8 @@ Whichever is chosen goes into v2. It changes what SQ1 can claim more than any ot
 
 ## 7. Suggested order
 
-1. D1 and D2 first: every other amendment goes into the v2 block they create.
-2. D3 and D9 next. Each changes what the headline means: the cost level decides the pilot's direction, and $L_t$'s definition decides what SQ1 can claim.
+1. ~~D1 and D2 first.~~ Done 29 November: note 07 Part 4A. Every later decision goes into its amendments register.
+2. ~~D3 and D9 next.~~ Done 29 November: note 07 Part 4A, A4 and A6. C4 (cost inside the objective) is split out as A8 and still open.
 3. D4, D5 and D10 as recorded design choices in v2. D8 and the Section 3 table are corrections that need no decision.
 4. D6 before anything is written in the report. D7 scheduled or descoped.
 5. The Section 5 masks and the two causality defects before the confirmatory run. Section 6 alongside the build.

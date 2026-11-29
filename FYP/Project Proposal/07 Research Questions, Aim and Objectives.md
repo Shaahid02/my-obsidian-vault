@@ -1,8 +1,8 @@
 ---
 status: current
 created: 2026-10-23
-revised: 2026-10-24
-written_against: "[[Research Gap (Final Statement)]]; [[Contribution to Knowledge]]; [[PoC Specification]]; [[29-09-2026]]; [[Week 4]]"
+revised: 2026-11-29
+written_against: "[[Research Gap (Final Statement)]]; [[Contribution to Knowledge]]; [[PoC Specification]]; [[29-09-2026]]; [[Week 4]]; [[Pre-Implementation Research Closure 2026-11-27]]; fyp-poc 9845346"
 tags:
   - working-doc
   - proposal
@@ -191,6 +191,109 @@ The 10th-percentile counter carries **1,081 trading days**, less than one traini
 
 **The caution that travels with the significance half**, already on record: standard errors for a combined forecast are nontrivial because the weights are random and correlated with the forecasts. That bites on the test and not on the margin, which is a further reason the two are reported separately.
 
+> `[29 NOVEMBER 2026]` The decision rule above is **v1**. It stays on the page and its outcome is reported on every run. Since 29 November the confirmatory decision is taken under the v2 rule in Part 4A (amendment A3).
+
+---
+
+## Part 4A. Pre-registration v2, after the pilot
+
+> [!IMPORTANT]
+> `[ADDED 29 NOVEMBER 2026]` Opened because the 15-counter PoC run has been executed and its results seen, under both position rules. Every change from Part 4 made after that point is listed in the amendments register below, with its date, its reason, and whether a pilot result was seen before it was decided. Decided on 29 November: the pilot and confirmatory split, including every reporting commitment below ([[Pre-Implementation Research Closure 2026-11-27]] D1), the v2 decision rule (D2), the cost specification (D3), and the two-component liquidity state (D9). Rows marked **PENDING** must be resolved, and this block frozen with a date, **before any confirmatory run**. Part 4 is v1 and stays as written.
+
+### Pilot and confirmatory runs
+
+| | Pilot | Confirmatory |
+|---|---|---|
+| Universe | 15 dev counters, three per float-adjusted quintile, chosen by `poc.universe.dev_universe`: YORK, HUNT, SOY, PMB, RCH, EMER, GSF, MASK, KGAL, UAL, SFIN, WATA, BRWN, EXPO, VONE (all `.N0000`) | The **218 candidates not in the pilot**: the 233 candidate-universe securities in `security_master.csv` minus the 15. The list is below |
+| Time windows | 16 folds, 1,250-day training windows, 125-day test blocks; test span 2017-12-28 to 2026-06-30 | The same 16 folds |
+| Status | Run and seen: long and short (fix 13), long-only (fix 14), fyp-poc commit 9845346 | Not run. Runs only after this block is frozen |
+| Role | Development and diagnosis. No confirmatory claim is made from it | The test of the main research question's decision rule |
+
+**What the confirmatory run is out of sample in.** The cross-section only, since the time windows are shared with the pilot. CSE counters co-move, so the pilot is partly informative about the confirmatory result. In the pilot, per-counter daily differences between $P$ and $B_1$ had a mean pairwise correlation of 0.04. My reading is that the confirmatory cross-section adds real information, while the market-wide component of each fold is common to both runs.
+
+### Amendments register
+
+| # | Change from v1 | Date | Status | Reason | Pilot seen before the decision? |
+|---|---|---|---|---|---|
+| A1 | Positions are long-only, $\max(\text{view}, 0)$. The view stays signed for hit rate and MCC | 24 Nov 2026 | Decided; implemented (fyp-poc fix 14) | Regulated short selling through stock borrowing and lending started on the CSE on 6 November 2023, for eligible counters only, while the test span starts 2017-12-28. Part 4 did not define a position rule | **Yes.** Adopted after a probe showed it reorders the arms in $P$'s favour (fyp-poc FIXES.md, disclosure under fix 14) |
+| A2 | $L_t$ is the equal-weighted mean of signed, expanding-z-scored Amihud, turnover ratio and zero-return frequency. The high-low range is removed. PC1 is kept as `L_pca` for robustness | 23 to 24 Nov 2026 | Implemented (fix 1). **Ratification PENDING** (closure note D4) | The range input correlated at 1.0 with $V_t$; PC1 loaded an input with the wrong sign on 389 of 1,495 refits | Yes |
+| A3 | Decision rule replaced by the v2 rule below | 29 Nov 2026 | **Decided** | The v1 margin could not be met by an effect that would plausibly occur, see below | Yes |
+| A4 | Cost: the statutory CSE fee of 112 bps per side, per unit of position change, is the primary cost. A sweep is reported; trade-count-equalised comparisons are reported. Details below | 29 Nov 2026 | **Decided** | At 50 bps, the pilot's primary, the direction of $P$ against $B_1$ reverses inside the plausible cost range: every arm breaks even between 57 and 67 bps per side | Yes |
+| A8 | Cost inside the decision objective (C4, PoC Specification §6.5) | | **PENDING** | Split out of A4: building it is a design change, not a cost assumption | |
+| A5 | Abstention rules for $A_V$ and $A_L$; whether $U2 \ge 1$ stays for $A_T$ | | **PENDING** (D5) | | |
+| A6 | The liquidity state has two components: $L_t$, the within-counter deviation as in A2, plus a new as-of cross-sectional level $\Lambda_t$. Details below | 29 Nov 2026 | **Decided** | $L_t$ is z-scored within each counter, so it cannot separate thin counters from liquid ones under a pooled fit (correlation of trading frequency with mean $L_t$: −0.37 on the pilot). SQ1's execution half and the cost channel depend on the level | Yes, including a development diagnostic on $A_T$'s accuracy (closure note D9) |
+| A7 | Standardising the state inputs before the L2 penalty; the form of the FFORMA objective | | **PENDING** (D10) | | |
+
+### The cost specification (A4)
+
+- **Primary cost: 112 bps per side**, charged on every unit of position change. It is the CSE's published equity transaction cost of 1.12% for transactions up to Rs 100 million, in force since 27 June 2017 (brokerage 0.640%, CSE 0.084%, CDS 0.024%, SEC cess 0.072%, share transaction levy 0.30%). The position sizes in this experiment sit below the Rs 100 million step-down. This is a floor: it carries no spread and no market impact.
+- **The schedule is dated, but the test span sits under one rate.** Every test day falls after 27 June 2017. The cess order effective 1 August 2025 keeps 0.072% on the first Rs 100 million of a rupee share trade, and the 31 March 2024 change, which made brokerage negotiable, applies only to transactions of Rs 1 billion and above. What still has to be checked before freezing: the equity rate in the cess order of 26 January 2023 (Gazette Extraordinary 2316/32), which I have not been able to read. Costs enter only the test-window P&L, so the pre-June-2017 schedule (0.82% total after the levy was removed, per press reports) is needed only if A8 brings cost into training.
+- **The sweep, reported but not deciding:** 0 bps (gross), 50 bps (the pilot's primary, kept for comparability), 112 bps (primary), and 137, 162 and 212 bps, which add 25, 50 and 100 bps to the statutory floor as stand-ins for spread and impact. A per-counter spread estimate from EDGE or CHL is not used as a cost input while closure-note D4 is open, because of the screening rule in Contribution C4.
+- **Trade-count equalisation, reported alongside.** Note 14 commits to comparing arms at equal trading. The higher-turnover arm is passed through a no-trade band on position changes. The band's width is chosen on each training window so that the arm's training-window turnover matches $B_1$'s, then frozen for the test window. The A3 decision is taken on the unequalised comparison, because how much an arm trades is part of what it chooses, and the cost charges for it. The equalised comparison shows whether an edge comes from direction or from trading.
+
+### The liquidity state (A6)
+
+**Two components, two questions.** $L_t$ asks "is this counter less liquid than its own normal?", which is SQ1's *when liquidity deteriorates*. $\Lambda_t$ asks "how thin is this counter against the market today?", which sets what a trade costs and what the price series means.
+
+- **$L_t$, within-counter deviation.** Unchanged from the pilot: the equal-weighted mean of signed, expanding-z-scored Amihud, turnover ratio and zero-return frequency (A2, ratification still pending). The liquidity-to-reliability coupling $g(\cdot)$ on $A_T$ stays on $L_t$, as in the pilot, where it was the one liquidity effect that kept its sign under both position rules.
+- **$\Lambda_t$, as-of cross-sectional level.** On each date $t$:
+  1. The eligible set is every equity security in `security_master.csv` with at least 60 traded days in the trailing 250 trading days ending at $t$. It is deliberately not the candidate universe, which was defined on whole-window criteria and would leak future information into the ranking.
+  2. For each eligible security, compute the three $L_t$ inputs over the same trailing window, using the same input definitions: Amihud (median over traded days), turnover ratio (mean) and zero-return frequency.
+  3. Rank each input across the eligible set as a percentile, oriented so that higher means less liquid: high Amihud, low turnover, high zero-return frequency.
+  4. $\Lambda_t$ is the mean of the three ranks minus 0.5, so it lies in $[-0.5, 0.5]$.
+
+  Only data up to $t$ is used, under the same as-of cursor as every other state input. The ranking is computed over the whole eligible set, so the pilot and the confirmatory runs both need every equity security's liquidity file, not only the counters being traded.
+- **How it enters.** $\Lambda_t$ is a fifth regressor in $x_t$. $P$ goes from 11 to 13 identified parameters. The `build_state` collinearity guard (no input above 0.95 absolute correlation with $V_t$) applies to it. Standardisation before the penalty follows A7.
+- **What is reported for SQ1.** The A3 sensitivity sweep for both $L_t$ and $\Lambda_t$; the ablations $P - L$ and $P - \Lambda$; and $A_T$'s hit rate by tercile of each, so that the pilot diagnostic below is either confirmed or overturned on the confirmatory set.
+
+**Why both, in the order the evidence came.** Development diagnostic on the pilot only (closure note D9; 15 counters, standard errors clustered by counter). $A_T$'s directional hit rate rose with within-counter deterioration (+1.1 points per SD, SE 0.3) and was, if anything, higher on thinner counters (−0.7 points per SD of liquidity level, SE 0.4); the two components correlate at −0.10. *My reading:* stale prices on thinly traded counters move in predictable runs, which raises apparent accuracy while raising cost and lowering how tradable the signal is. A within-counter $L_t$ alone cannot represent that trade-off under a pooled fit. This is a direction from 15 counters, not a result, and it is what the confirmatory run tests.
+
+Unchanged from v1 and not amendments: $\phi = 0.05$ as the primary floor, abstained days held at the existing position, and the Parkinson volatility estimator (Part 4 table).
+
+### Reporting commitments
+
+1. **$P$ is reported twice on the confirmatory set.** $P_{v1}$ is the pilot configuration before any post-pilot amendment: `L_pca`, signed positions, and the v1 rule. $P_{v2}$ carries every amendment in force when this block is frozen. Each arm table, test and ablation is reported for both.
+2. **Both decision rules are reported** on every run: the v1 rule (Part 4) and the v2 rule (A3). The v2 rule decides.
+3. **The pilot stays on record under both position rules**, with fold-level figures. At 50 bps, long-only: $P$ +0.172 against $B_1$ +0.156 per fold, HAC $p$ 0.845. Long and short: $P$ −0.231 against $B_1$ +0.175, HAC $p$ 0.016 with $P$ below.
+4. **Every arm is reported whatever the outcome**, together with the per-fold deltas and the COVID fold (test start 2020-01-29), in which $P$ trailed $B_1$ by 0.978.
+
+### The v2 decision rule (A3)
+
+**Estimand.** The excess net return of $P$ over $B_1$ on an equal-capital book, where each counter holds one unit of capital and its position is the fraction invested. For each test date $t$:
+
+$$d_t = \frac{1}{n_t} \sum_{i} \left( \mathrm{net}_{P,i,t} - \mathrm{net}_{B_1,i,t} \right)$$
+
+where $n_t$ is the number of usable counter rows on date $t$, and $\mathrm{net}$ is the position times the next traded return, minus cost at the level fixed under A4. $P$'s daily net is the mean over its five seeds. The headline is the mean $\bar d$ over the full test span, annualised by 237.4 trading days a year (3,443 trading days over the 14.5 years from 2012-01-01 to 2026-06-30).
+
+**$P$ earns its place when both halves hold.**
+
+1. **Economic half.** The annualised $\bar d \ge \delta = 1.12\%$ a year.
+2. **Statistical half.** Two tests on the series $\{d_t\}$, both at $p < 0.05$ with $\bar d > 0$: a HAC paired test (Newey-West, Bartlett kernel, lag $\lfloor 4 (n/100)^{2/9} \rfloor$, $t$ reference with $n - 1$ degrees of freedom), and a stationary bootstrap (mean block length 20, 2,000 draws). These are v1's two tests, unchanged.
+
+**Reported alongside, not deciding:** the 95% HAC confidence interval for $\bar d$; the per-fold paired $t$; the outcome with $\delta = 0$; the table of per-fold $\Delta_k$ with its median; the range of $\bar d$ when each fold is left out in turn; and the v1 rule's outcome.
+
+**Why this rule.**
+- **It keeps v1's structure and v1's primary metric.** Significance alone can certify an effect too small to matter, and a margin alone can certify noise, so both halves stay. The economic half is now judged on the full-window cost-adjusted return, which Part 4 already names as the primary metric, so the headline and the decision are about the same quantity.
+- **The v1 margin was not attainable.** On the pilot, $\mathrm{IQR}(R_{B_1,k}) = 0.486$ per fold, 3.1 times $B_1$'s mean, and as a daily effect it needs about 5.7 HAC standard errors. $B_1$'s fold-to-fold spread is mostly market variation shared by both arms, so it is the wrong scale for a paired difference, and it does not shrink as counters are added.
+- **The other proposed scale is not attainable either.** With roughly normal fold deltas, $\mathrm{median}(\Delta_k) > \mathrm{IQR}(\Delta_k)$ requires a per-fold effect above 1.35 standard deviations, which over 16 folds is a fold-level $t$ of about 5.4. It is also a signal-to-noise criterion with no economic content, so it would repeat the statistical half.
+- **Equal-capital units carry across universes.** v1's per-fold returns are sums over counters, so a margin set on 15 counters would mean something different on 218. A daily mean per active counter does not depend on how many counters are in the run.
+- **The value of $\delta$ comes from the market, not from the pilot.** It equals the CSE's statutory fee of 1.12% for equity transactions up to Rs 100 million, in force since 27 June 2017. In words: $P$'s extra net return has to pay for at least one more full one-way trade per counter per year at the exchange's own fee. It does not move with the cost level chosen under A4.
+- **The mean, not the median.** v1 chose the median so that one fold could not carry the decision. The pilot shows a single fold can dominate (the COVID fold). v2 decides on the full-window mean because that is the primary metric, and the per-fold table and the leave-one-fold-out range are reported so that a result carried by one fold is visible rather than hidden.
+
+**Power, stated before the confirmatory run.** On the pilot the HAC standard error of $\bar d$ was 1.34% a year, with 11.7 active counters per day. With the measured pairwise correlation of 0.04, the projected standard error is about 0.90% a year at 100 active counters and 0.86% at 180. The minimum detectable effect at 80% power is therefore about 2.4% a year, and the statistical half needs $\bar d$ of roughly 1.7% a year or more to clear $p < 0.05$. The statistical half is therefore expected to bind; $\delta$ binds only if the standard error comes in smaller than projected. **An estimate between zero and about 2.4% a year will be reported as inconclusive, not as evidence that conditioning does nothing.** These projections rest on 15 counters and should be re-estimated, not re-tuned, once the confirmatory panel is assembled.
+
+**The pilot under the v2 rule** (seed 0; illustrative only, since the pilot is not confirmatory):
+
+| Cost | $\bar d$ (% a year) | 95% HAC CI | HAC $p$ | Outcome |
+|---|---:|---|---:|---|
+| 50 bps | +0.13 | −2.50 to +2.77 | 0.92 | FAIL, both halves |
+| 112 bps | −4.02 | −6.82 to −1.22 | 0.005 | FAIL; $P$ significantly below $B_1$ |
+
+The verdict is the same as under the v1 rule at both cost levels.
+
+> [!note]- The 218 confirmatory securities (all `.N0000`; SHA-256 of the comma-joined full symbols begins 1014c3b933f28410)
+> AAF, AAIC, ABAN, ABL, ACAP, ACL, ACME, AEL, AFSL, AGAL, AGST, AHPL, AHUN, AINS, ALHP, ALLI, ALUF, ALUM, AMSL, APLA, ASCO, ASHO, ASIR, ASIY, ASPH, ATL, ATLL, AUTO, BALA, BBH, BERU, BFL, BFN, BIL, BLI, BLUE, BOGA, BOPL, BPPL, BRR, BUKI, CABO, CALF, CARE, CARG, CARS, CCS, CDB, CERA, CFI, CFIN, CFLB, CFVF, CHL, CHMX, CHOT, CIC, CIND, CINS, CINV, CITH, CITW, CLC, CLND, COCO, COCR, COLO, COMB, COMD, CONN, CRL, CSD, CSF, CTBL, CTC, CTEA, CTHR, CTLD, CWM, DFCC, DIAL, DIMO, DIPD, DIST, DPL, EAST, ECL, EDEN, ELPL, GEST, GHLL, GLAS, GRAN, GREG, GUAR, HAPU, HASU, HAYC, HAYL, HDFC, HEXP, HHL, HNB, HOPL, HPFL, HPWR, HSIG, HUNA, HVA, IDL, JINS, JKH, JKL, KAHA, KCAB, KDL, KFP, KHC, KHL, KOTA, KVAL, KZOO, LALU, LCEY, LDEV, LFIN, LGL, LHCL, LHL, LIOC, LION, LITE, LLUB, LMF, LOFC, LOLC, LVEN, LWL, MADU, MAL, MARA, MBSL, MEL, MELS, MFL, MGT, MHDL, MRH, MULL, NAMU, NDB, NEST, NHL, NTB, ODEL, ONAL, OSEA, PABC, PALM, PAP, PARQ, PDL, PEG, PHAR, PINS, PLC, RAL, RCL, REEF, REG, RENU, REXP, RFL, RGEM, RHL, RHTL, RICH, RIL, RPBH, RWSL, SAMP, SCAP, SDB, SEMB, SERV, SEYB, SFL, SHAW, SHL, SHOT, SIGV, SINH, SINI, SINS, SIRA, SLTL, SPEN, STAF, SUN, TAFL, TAJ, TANG, TAP, TESS, TILE, TJL, TKYO, TPL, TRAN, TSML, TYRE, UBC, UDPL, UML, VFIN, VLL, VPEL, WAPO
+
 ---
 
 ## Part 5. The traceability chain
@@ -220,11 +323,20 @@ This is the table the 11 October gate asked for, and the one slide 7 and slide 1
 | RQ3, persistence | **Withdrawn as a question.** Retained as a sub-hypothesis under the main question and as a pre-registered experiment |
 | Aim sentence | Approved, with *whether* replaced by *under what conditions* |
 | Primary metric | Cost-adjusted return over the full window, abstained days held flat. Per traded day reported alongside |
-| Minimum margin | Exceeds the interquartile range of $B_1$ across repeated windows |
+| Minimum margin | Exceeds the interquartile range of $B_1$ across repeated windows. `[AMENDED 29 NOVEMBER 2026]` v1 only; replaced for the confirmatory decision by A3 in Part 4A |
+
+### Settled 29 November
+
+| Item | Decision |
+|---|---|
+| Pilot and confirmatory split | The 15 dev counters are the pilot; the 218 remaining candidates are the confirmatory set; v1 and v2 are reported side by side. Part 4A |
+| Decision rule for the confirmatory run | A3: annualised excess net return on an equal-capital book of at least 1.12% a year, and HAC and stationary-bootstrap tests at $p < 0.05$. Part 4A |
+| Cost | A4: 112 bps per side, the statutory CSE fee, is primary; a sweep from 0 to 212 bps is reported; trade-count-equalised comparisons are reported. Part 4A |
+| Liquidity state | A6: within-counter $L_t$ plus an as-of cross-sectional level $\Lambda_t$; the coupling on $A_T$ stays on $L_t$. SQ1's wording is unchanged. Part 4A |
 
 ### Still open
 
-Nothing in this note. One consistency item is carried forward, in Part 7.
+Three amendments in Part 4A (A5, A7 and A8), plus the ratification of A2 and the 2023 cess check under A4. All must be resolved and the block frozen before the confirmatory run. One consistency item is carried forward, in Part 7.
 
 ---
 
