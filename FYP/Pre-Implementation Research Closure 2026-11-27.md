@@ -1,175 +1,316 @@
 ---
 title: Pre-Implementation Research Closure
 created: 2026-11-27
+revised: 2026-11-29
 status: current
-written_against: "Vault working docs to 2026-11-26; Claude outputs/FIXES.md and PoC_after_review.zip (commit f1898cc); fyp-dataset extracted/ outputs built 2026-11-23 (regression suite 20 of 20 PASS); 59 review notes; targeted literature currency check run 2026-11-27"
+written_against: "Vault working docs to 2026-11-26; fyp-poc at commit 9845346 (pulled 2026-11-29, fixes 0 to 14), reproduced independently; fyp-dataset extracted/ outputs built 2026-11-23 (regression suite 20 of 20 PASS); 59 review notes; targeted literature currency check run 2026-11-27"
 tags:
   - working-doc
   - reconciliation
 ---
 
-# Pre-Implementation Research Closure, 27 November 2026
+# Pre-Implementation Research Closure
+
+> `[REVISED 29 NOVEMBER 2026]` The first version, 27 November, was written against `Claude outputs/PoC_after_review.zip`, which stopped at fix 13 (long and short positions). The repository now carries fix 14 (long-only positions, decided 24 November), which reverses the pilot's direction. Every PoC figure in this version comes from an independent re-run of commit 9845346, not from the report: on the same dataset outputs the 65 tests pass and `acceptance.txt` reproduces line for line. D1 to D5 are rewritten, and D9 and D10 are new.
 
 ## 0. What this note is
 
-A sweep of the vault and the dataset repository before the full implementation starts, to find what is still open on the research side, what has gone stale, and where two sources disagree. Filings and $A_F$ are out of scope for this pass, as asked.
+A sweep of the vault, the dataset repository and the PoC repository before the full implementation starts, to find what is still open on the research side, what has gone stale, and where two sources disagree. Filings and $A_F$ are out of scope, as asked.
 
-**What was checked.** Every working document (Research Gap, Research Gap (Final Statement), Contribution to Knowledge, PoC Specification, PoC Build Plan, PoC Data Build, Dataset Reconciliation, the matrices status and audit notes, proposal notes 03 to 22), the two latest supervisor notes, FIXES.md and the PoC repository inside `PoC_after_review.zip`, the dataset README, DATA_CLEANING.md (DC-01 to DC-42), every build and validation log, the three matrices as workbooks, and all 59 review notes by search. Figures marked *recomputed* below were computed independently from the dataset outputs, not copied from a log.
+**What was checked.**
+- Every working document (Research Gap, Research Gap (Final Statement), Contribution to Knowledge, PoC Specification, PoC Build Plan, PoC Data Build, Dataset Reconciliation, the matrices status and audit notes, proposal notes 03 to 22), plus the two latest supervisor notes.
+- The dataset README, DATA_CLEANING.md (DC-01 to DC-42) and every build and validation log, plus the three matrices as workbooks and all 59 review notes, by search.
+- The PoC repository at 9845346, run end to end on the 15 dev counters: `run_agents.py`, then `run_arms.py` at five seeds with sweeps, plus a second full run at 112 bps.
 
-**What was not checked.** No review note was re-checked against its source paper. The PoC `out/` folder is not in the archive, so PoC figures are quoted from `acceptance_L.txt` and FIXES.md rather than recomputed. The literature check in §3 is targeted, not a sweep.
+Figures marked *recomputed* were computed independently, not copied from a log or report.
 
-**How to read it.** Section 1 is the list of decisions that have to be taken before the build, each with its evidence and a proposal. Nothing in Section 1 is decided by this note. Sections 2 to 6 are conflicts, factual corrections, data risks and housekeeping, which are less a matter of judgement.
+**What was not checked.** No review note was re-checked against its source paper. The literature check in D6 is targeted, not a sweep.
+
+**How to read it.** Section 1 is where the pilot stands. Section 2 is the list of decisions to take before the build, each with its evidence and a proposal. Nothing in Section 2 is decided by this note. Sections 3 to 7 are conflicts, factual corrections, data risks and housekeeping, which are less a matter of judgement.
 
 ---
 
-## 1. Decisions to take before the build
+## 1. Where the pilot stands (reproduced)
 
-### D1. The PoC result has been seen, so the full run needs a declared pre-registration v2
+Fifteen dev counters, three per float-adjusted quintile; 16 folds; the test span runs 2017-12-28 to 2026-06-30; five seeds; 50 bps per unit of position change; long-only. Figures are mean net return per fold.
 
-**Evidence.** The PoC ran all 16 folds (test span 2017-12-28 to 2026-06-30, *recomputed*) on 15 dev counters. The pre-registered rule failed on both halves: median per-fold delta $-0.286$ against a $B_1$ IQR of $0.683$; daily P&L difference HAC $p = 0.016$, bootstrap $p = 0.030$, per-fold $t$ $p = 0.048$, all with $P$ below $B_1$. Several design questions are now open because of that result (D3 to D5).
+| arm | net | gross | cost | turnover | hit | MCC | break-even cost (*recomputed*) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $B_1$ equal weight | +0.156 | +0.794 | 0.638 | 128 | 0.533 | +0.067 | 62 bps |
+| $B_2$ static learned | +0.129 | +1.032 | 0.903 | 181 | 0.531 | +0.068 | 57 bps |
+| $B_3$ discounted inverse-MSE | +0.169 | +0.675 | 0.507 | 101 | 0.526 | +0.050 | 67 bps |
+| $P$ state-conditioned | +0.172 | +1.001 | 0.829 | 166 | 0.536 | +0.069 | 60 bps |
+| $O$ oracle | +0.236 | +0.951 | 0.715 | 143 | 0.534 | +0.063 | 67 bps |
 
-**The problem.** The full-universe run reuses the same 16 time windows. It is out of sample in the cross-section only, and CSE counters co-move, so the dev result is partly informative about the full result. Any change made after seeing the PoC and then tested on the full universe is a post-hoc change, whatever it is called. I have not found a pilot or confirmatory split defined anywhere in the vault.
+**Rule.** FAIL on both halves. The median per-fold delta $P - B_1$ is +0.063, against a $B_1$ IQR of 0.486. On the daily P&L difference: HAC $p$ 0.845, bootstrap $p$ 0.858, per-fold $t$ $p$ 0.850. $P$ wins 9 of 16 folds.
 
-**Proposed.** (a) Call the 15-counter run the pilot. (b) Define the confirmatory set as the 218 candidates not in the dev universe. (c) Freeze a "Pre-registration v2" block before any full run, listing every change from v1 with the reason and the date, and tagged post-pilot. (d) Always report the v1 specification of $P$ on the confirmatory set beside any amended $P$, so the amendment's effect is visible rather than absorbed. This keeps the attributability argument intact without pretending the pilot was not seen.
+**The position rule sets the direction.** The same code with long and short positions (fix 13) gives $P$ −0.231 against $B_1$ +0.175, with $P$ significantly below (HAC $p$ 0.016). The repository's FIXES.md discloses that long-only was adopted after a probe showed it reorders the arms in $P$'s favour, and concludes that the dev-universe long-only result is not confirmatory. I agree with that reading.
 
-### D2. The margin half of the decision rule may be close to unattainable
+**One fold carries the aggregate.** These are per-fold deltas $P - B_1$ (*recomputed*):
 
-**Evidence.** The rule needs $\mathrm{median}_k(\Delta_k) > \mathrm{IQR}(R_{B_1,k})$. On the PoC, $\mathrm{IQR}(R_{B_1,k}) = 0.683$ per fold, about 3.9 times $B_1$'s own mean net return per fold (0.175). Converted to the daily test series, $0.683 / 125 = 5.5 \times 10^{-3}$ per day, while the HAC standard error of the daily difference is $3.249 \times 10^{-3} / 2.421 = 1.34 \times 10^{-3}$. *Recomputed* from the acceptance report: the margin half needs an effect of roughly four HAC standard errors, where the significance half needs roughly two. This is approximate, because the rule uses the median and the test uses the mean.
+| test start | $B_1$ | $P$ | $P - B_1$ |
+|---|---:|---:|---:|
+| 2017-12-28 | −0.298 | −0.320 | −0.022 |
+| 2018-07-10 | +0.006 | +0.028 | +0.023 |
+| 2019-01-14 | −0.086 | −0.098 | −0.012 |
+| 2019-07-24 | +0.347 | +0.450 | +0.103 |
+| **2020-01-29** | **+0.508** | **−0.470** | **−0.978** |
+| 2020-09-24 | +1.102 | +0.748 | −0.354 |
+| 2021-04-01 | +0.353 | +1.037 | +0.684 |
+| 2021-10-08 | −0.003 | +0.142 | +0.146 |
+| 2022-04-29 | +0.023 | +0.171 | +0.148 |
+| 2022-11-04 | −0.443 | −0.477 | −0.034 |
+| 2023-05-16 | +0.001 | +0.289 | +0.289 |
+| 2023-11-16 | −0.119 | −0.013 | +0.106 |
+| 2024-05-30 | +0.016 | +0.003 | −0.013 |
+| 2024-12-03 | +0.619 | +0.465 | −0.155 |
+| 2025-06-18 | +0.677 | +0.846 | +0.169 |
+| 2025-12-19 | −0.211 | −0.047 | +0.164 |
 
-**My reading.** $B_1$'s fold-to-fold IQR is mostly common market variation across six-month windows, and that variation is shared by both arms, so it is not the noise in a paired comparison. Comparing a paired difference against one arm's unpaired dispersion mixes the two. It also does not get easier with more counters: the effect and $B_1$'s IQR both scale with the cross-section. This is the "weighting helps and the test cannot see it" failure mode that Research Gap (Final Statement) asks to separate from the field's prior, and the supervisor raised the rule as High on 2 November.
+The COVID fold, which opens 2020-01-29, is the single worst. With it, the mean delta is +0.017. Without it, the mean is +0.083 and the median +0.104. *My reading:* the regime where conditioning on measured state ought to help most is where the state-conditioned arm lost most. This is the regime decomposition note 14 promised, and it should be reported as a finding rather than smoothed into the aggregate.
 
-**Options.** Keep it and report its power explicitly; scale the margin to the IQR of the paired differences $\{\Delta_k\}$ instead; or use a fixed economic margin. Any change goes into D1's v2 block as post-pilot. It would not change the pilot verdict, since $P$ is significantly below $B_1$.
+**Cost.** At 112 bps, the CSE's statutory fee (see D3), every arm loses: $B_1$ −0.636, $B_3$ −0.460, $P$ −0.856. $P$ is then below $B_1$ on two of three tests (HAC $p$ 0.013), and $B_3$, the lowest-turnover arm, is best (*recomputed*, full run at five seeds). $P$ beats $B_1$ only below about 54 bps.
 
-### D3. The cost level is not grounded in the CSE fee schedule
+---
 
-**Evidence.** The vault commits to a cost sweep, and I have not found the levels fixed in any working document. The PoC chose 0, 25, 50 and 100 bps per unit of position change, with 50 bps primary, as an in-build choice. The CSE publishes a transaction cost of 1.12% for equity transactions up to Rs 100 million, with effect from 27 June 2017 (brokerage 0.640%, CSE 0.084%, CDS 0.024%, with SEC cess 0.072% and the 0.30% share transaction levy making up the rest per broker breakdowns), stepping down above Rs 100 million. So the PoC primary is about 45% of the statutory fee per side, before any spread or impact. The schedule has also changed inside the window: press reports describe a period after the levy was removed when the total was 0.82%, so a single number across 2012 to 2026 is not right either.
+## 2. Decisions to take before the build
 
-**Why it matters now.** The PoC's own reading is that the deficit is cost, not direction: $P$ beats $B_1$ at 0 bps (+23.98 against +22.32, summed, seed 0) and is the worst arm by 50 bps. At 100 bps every arm is negative. At a statutory 112 bps the comparison is mostly about turnover control. Separately, note 14 commits to equalising trade counts before comparing arms, and the PoC does not: $P$'s turnover is 42% higher than $B_1$'s.
+### D1. Declare a pre-registration v2 before the full run
 
-**Proposed.** (a) A dated fee schedule from CSE sources as the statutory floor, with the pre-June-2017 schedule sourced before use. (b) Primary cost = statutory fee, with spread and impact proxies on top as the sweep. (c) Report the trade-count-equalised comparison that note 14 promised. (d) Decide whether C4, cost inside the decision objective (PoC Specification §6.5), is built for the main run. The pilot is the strongest argument for it so far, but building it after seeing the pilot is a v2 amendment and must be declared as one.
+**Evidence.** The pilot has been run and seen, in both position rules. Fix 14, long-only, was adopted after a probe. The vault's pre-registration does not define the position rule at all: I found no long-only, long-short or short-selling rule in note 07, note 14 or the PoC Specification. *Market fact:* the CSE launched regulated short selling through stock borrowing and lending with effect from 6 November 2023, and only for listed companies meeting liquidity criteria. Short positions were therefore unavailable for most of the test span and restricted after it. Long-only has a reason independent of the probe, but the decision still post-dates it.
 
-### D4. $L_t$: ratify the deviation, and settle EDGE's role
+**The problem.** The full-universe run reuses the same 16 time windows. It is out of sample in the cross-section only, and CSE counters co-move, so the dev result is partly informative about the full result.
 
-**Evidence.** Pre-registration (note 07 Part 4, Research Gap (Final Statement), Research Matrices Status) defines $L_t$ as the first principal component of Amihud, turnover ratio, zero-return frequency and the high-low range. The PoC deviated twice, and records both as deviations (FIXES fix 1): the high-low range was removed because, built as a 20-day Parkinson range, it correlated at 1.0 with $V_t$; and PC1 was replaced by the equal-weighted mean of signed expanding z-scores because 389 of 1,495 refits (26%) loaded a "higher means worse" input negatively and $L_t$ flipped sign. The PCA version is kept as `L_pca`.
+**Proposed.**
+- (a) Call the 15-counter run the pilot.
+- (b) Define the confirmatory set as the 218 candidates outside the dev universe.
+- (c) Before any full run, freeze a "Pre-registration v2" block in note 07. It lists every change from v1 with its date and reason, tagged post-pilot: long-only, the $L_t$ recipe (D4), and anything taken from D3, D5, D9 and D10.
+- (d) Report the v1 specification of $P$ on the confirmatory set beside any amended $P$.
+- (e) Record the long-short pilot result beside the long-only one, as FIXES.md already does.
 
-**Result.** Removing $L_t$ from the orchestrator's regressors improves $P$ by +0.053 (and by +0.203 on `L_pca`). Removing the liquidity-to-reliability coupling on $A_T$ costs $-0.026$. My reading, scoped to 15 counters and one run: $L_t$ as a trust discount on the price-derived agent (SQ1's mechanism) helps slightly; $L_t$ as a general softmax regressor hurts. That split is worth reporting as it stands rather than averaging away.
+### D2. The margin half of the rule cannot be met at this effect size, whichever margin is used
 
-**The EDGE conflict.** Research Gap (Final Statement), Contribution C4 and PoC Specification Part 1 demote EDGE to last resort and state a screening rule: do not adopt a measurement whose output cannot be checked on the market it is applied to. DATA_CLEANING DC-38 (6 November, later) adopts EDGE on the cleaned layer as the main spread run, with CHL where opens are missing. The PoC config then names EDGE or CHL as the replacement for the range input in $L_t$. These cannot all stand. Either spread series are descriptive outputs only, which keeps the screening rule, or they become model inputs and the rule is revised in writing.
+**Evidence** (*recomputed*). The rule needs $\mathrm{median}_k(\Delta_k) > \mathrm{IQR}(R_{B_1,k})$. On the long-only pilot, $\mathrm{IQR}(R_{B_1,k}) = 0.486$, 3.1 times $B_1$'s own mean net return per fold. As a daily effect that is $0.486 / 125 = 3.9 \times 10^{-3}$, against a HAC standard error of $1.329 \times 10^{-4} / 0.196 = 6.8 \times 10^{-4}$: the margin needs about 5.7 standard errors, where the significance half needs about two. This is approximate, since the rule uses the median and the test uses the mean.
 
-**Proposed.** Ratify $L_t$ = equal-weight mean of signed z-scored {Amihud, turnover ratio, zero-return frequency}, `L_pca` as robustness, $\tau_t$ still a candidate. Keep EDGE and CHL as descriptive series under DC-38 and out of the state vector, which keeps C4's screening rule true.
+**My reading.** $B_1$'s fold-to-fold IQR is mostly common market variation across six-month windows, shared by both arms. It is therefore the wrong scale for a paired difference, and it does not shrink with more counters. The IQR of the paired deltas is 0.177, a scale that fits the comparison. Under it the pilot still fails (median 0.063). So the choice does not rescue this result, which makes it a clean decision to take now. The supervisor raised the rule as High on 2 November.
 
-### D5. Abstention is only exercised for one agent, and $\phi$ and the exposure policy are not open
+**Options.** Keep the rule and report its power; scale the margin to the IQR of the paired deltas; or use a fixed economic margin. Any of these goes into D1's v2 block.
 
-**Evidence.** Coverage is 1.000 in every arm because only $A_T$ has an abstention rule. C3 (the abstention channel) is therefore untested except through $A_T$. And the one rule that exists removes the most accurate channel: $A_T$ abstains on about 53% of usable rows under $U2 \ge 1$, with a hit rate of 0.5345 on those rows, above $A_V$ (0.4992) and $A_L$ (0.5109) on all theirs. Routing that abstention correctly was the largest single movement in the result (FIXES fix 2).
+### D3. The cost level decides the direction of the headline, so it has to be pre-registered from the CSE fee schedule
 
-**A conflict that resolves in the pre-registration's favour.** PoC Specification Part 10 (revised 1 November) says no value for $\phi$ exists anywhere in the vault, and the PoC config treats $\phi$ and the exposure policy as OPEN on that basis. That is not right: PoC Build Plan §3 (18 October) and note 07 Part 4 fix $\phi = 0.05$ as the pre-registered primary and the abstained-day exposure as **hold**, both before any run. The PoC's default $\phi$ was 0.05 anyway, so the pilot's primary result was run at the pre-registered value. The PoC README's "(knee at 0.02)" also disagrees with its own acceptance report, which places the knee at 0.150.
+**Evidence.**
+- The CSE publishes a transaction cost of 1.12% for equity transactions up to Rs 100 million, with effect from 27 June 2017, stepping down above that. That is 112 bps per side, before spread or impact.
+- The schedule changed inside the window. Press reports give a 0.82% total after a share transaction levy was removed, so one number for 2012 to 2026 is not right either.
+- The vault commits to a cost sweep, but I have not found the levels fixed in any working document. The PoC's 50 bps primary is an in-build choice.
 
-**Proposed.** (a) Record $\phi = 0.05$ and hold as the v1 values and correct Part 10. (b) Pre-register abstention rules for $A_V$ and $A_L$ in v2, for example conformal interval width above a threshold for $A_V$ and a loss ratio at or above 1 against its benchmark for $A_L$, so that C3 is tested at all. (c) Keep $U2 \ge 1$ in the v1 arm. If a changed $A_T$ rule is wanted, add it as a declared v2 arm rather than replacing v1.
+**What the reproduction shows** (*recomputed*):
+- Every arm breaks even between 57 and 67 bps per side, so none earns money at the statutory fee.
+- $P$ beats $B_1$ below about 54 bps and loses above it, significantly at 112 bps.
+- At 112 bps $B_3$, the lowest-turnover arm, is best.
+
+So the answer to RQ1 flips inside the plausible cost range. The sweep is not a robustness strip on this market; it is the result. Separately, note 14 commits to equalising trade counts before comparing arms, and the PoC does not: $P$'s turnover is 30% above $B_1$'s.
+
+**Proposed.**
+- (a) A dated fee schedule from CSE sources as the statutory floor, with the pre-June-2017 schedule sourced before use.
+- (b) Primary cost = statutory fee; spread and impact proxies on top as the sweep; 50 bps kept as a reported sensitivity.
+- (c) The trade-count-equalised comparison note 14 promised.
+- (d) A decision on C4, cost inside the decision objective (PoC Specification §6.5). The pilot is the strongest argument for it so far, and `Orchestrator.propose` already returns the hook. Building it after the pilot is a v2 amendment.
+
+### D4. $L_t$: ratify the recipe deviation, and settle EDGE's role
+
+**Evidence.** Pre-registration (note 07 Part 4, Research Gap (Final Statement), Research Matrices Status) defines $L_t$ as PC1 of Amihud, turnover ratio, zero-return frequency and the high-low range. The PoC deviated twice and records both deviations (fix 1):
+- The range was removed: built as a 20-day Parkinson range, it correlated at 1.0 with $V_t$.
+- PC1 was replaced by the equal-weighted mean of signed expanding z-scores: 389 of 1,495 refits loaded a "higher means worse" input negatively, so $L_t$ flipped sign.
+
+**$L_t$'s ablation sign is not stable.** Removing $L_t$ from the regressors:
+- long-short: improves $P$ by +0.053;
+- long-only: worsens it by 0.051;
+- long-only with `L_pca`: improves it by +0.033.
+
+The one stable liquidity effect is the coupling on $A_T$: removing it costs 0.022 long-only and 0.026 long-short. *My reading,* scoped to 15 counters: SQ1's mechanism, liquidity discounting trust in the price-derived agent, holds its sign across both position rules. $L_t$ as a general softmax regressor does not.
+
+**The EDGE conflict.** Research Gap (Final Statement), Contribution C4 and PoC Specification Part 1 demote EDGE to last resort, under a screening rule: do not adopt a measurement whose output cannot be checked on the market it is applied to. DC-38 (6 November, later) adopts EDGE on the cleaned layer as the main spread run, and the PoC config names EDGE or CHL as a candidate $L_t$ input. These cannot all stand.
+
+**Proposed.**
+- Ratify the equal-weight $L_t$ in v2, with `L_pca` as robustness.
+- Keep EDGE and CHL as descriptive series under DC-38 and out of the state vector, which keeps C4's screening rule true.
+- D9 is the larger $L_t$ question.
+
+### D5. Abstention is exercised for one agent only; $\phi$ and the exposure policy are not open
+
+**Evidence.**
+- Coverage is 1.000 in every arm, because only $A_T$ has an abstention rule. C3, the abstention channel, is therefore untested beyond $A_T$, and the exposure policy has no effect in the pilot.
+- The one rule that exists removes the most accurate channel: $A_T$ abstains on about 53% of usable rows under $U2 \ge 1$, with a hit rate of 0.5345 on those rows, above $A_V$ (0.4992) and $A_L$ (0.5109) on all of theirs.
+
+**A conflict that resolves in the pre-registration's favour.** PoC Specification Part 10 (revised 1 November) says no value for $\phi$ exists anywhere in the vault, and the PoC's FIXES.md still lists $\phi$ and the exposure policy as OPEN. That is not right: PoC Build Plan §3 (18 October) and note 07 Part 4 fix $\phi = 0.05$ as the pre-registered primary and the exposure as **hold**, both before any run. The PoC used 0.05, so the pilot ran at the pre-registered value. On the long-only run the knee of the $\phi$ sweep also falls at 0.05.
+
+**Proposed.**
+- (a) Record $\phi = 0.05$ and hold as v1 values. Correct PoC Specification Part 10 and the PoC's open-items list.
+- (b) Pre-register abstention rules for $A_V$ and $A_L$ in v2, so that C3 is tested at all.
+- (c) Keep $U2 \ge 1$ in the v1 arm; any changed $A_T$ rule is a declared v2 arm.
 
 ### D6. The gap statement needs updating for post-cutoff work, and one claim conflicts with two review notes
 
-**Post-cutoff literature.** The gap statement carries a 2026-03-09 cutoff and asks to be re-checked. A targeted check found one paper that sits close to the main claim:
+**Post-cutoff literature.** The gap statement carries a 2026-03-09 cutoff and asks to be re-checked. A targeted check found one paper close to the main claim.
 
-- **Market Regime Council** (Pei, Ge, Zheng and Cartlidge, arXiv 2605.24490, 2026). *Paper's design:* three specialist LLM agents on separate information channels (price, on-chain, macro and sentiment), all on one Qwen3-VL backbone; per-period Shapley credit from realised coalition performance, mixed with a uniform prior; each agent's weight multiplied by a regime scalar interpolated from a continuous score $\xi_t = \tanh(r_{30d}/\sigma_{30d})$, with hand-set bull, neutral and bear anchors fixed before evaluation; one shared portfolio; equal weight as a baseline. *Evidence:* 13 crypto assets, 1,037 daily periods, 2023-03 to 2025-12; Sharpe 1.51 against equal weight's 1.14 at 0 bps, narrowing to 1.23 against 1.13 at 10 bps. *My reading:* this is a measured exogenous market-state variable continuously scaling the influence of channel-distinct agents over a single decision. The sentence "Nothing in the literature I have covered adapts an agent's influence ... as a function of measured conditions outside the agent" no longer holds for the literature as it now stands. What still separates this project, as clauses rather than as novelty: methodological heterogeneity (MRC's agents share one backbone, which is the PIXIU concern in reverse), a learned $f$ against hand-set anchors, a multi-variable conditioning set (liquidity, volatility level, persistence, structural confidence) against one price momentum-to-volatility score, structural confidence, and a cost-aware frontier-equity evaluation against a 0 bps crypto primary. It is also a second instance of an edge over equal weight shrinking as cost is charged, which is the pilot's pattern.
-- **Near neighbours on the performance-reactive side**, read at abstract or summary level only: a hierarchical multi-agent system on CSI 300 (arXiv 2510.21147, October 2025, before the cutoff) that weights Fundamental, Technical, Report and News agents daily by PPO on agent-performance state only, with no market-state variable; and Agent4Crypto (arXiv 2611.12269) with a PPO gate over trader styles. These are published instances of the $B_3$ class, which strengthens $B_3$ as the arm that threatens the contribution.
+**Market Regime Council** (Pei, Ge, Zheng and Cartlidge, arXiv 2605.24490, 2026):
+- *Paper's design:* three specialist LLM agents on separate information channels, all on one Qwen3-VL backbone. Per-period Shapley credit, mixed with a uniform prior. Each agent's weight is multiplied by a regime scalar, interpolated from a continuous price momentum-to-volatility score, with hand-set bull, neutral and bear anchors. One shared portfolio, with equal weight as a baseline.
+- *Evidence:* 13 crypto assets, 2023-03 to 2025-12. Sharpe 1.51 against equal weight's 1.14 at 0 bps, narrowing to 1.23 against 1.13 at 10 bps.
+- *My reading:* the sentence "Nothing in the literature I have covered adapts an agent's influence ... as a function of measured conditions outside the agent" no longer holds. What separates this project, stated as clauses rather than novelty:
+  - methodological heterogeneity, against one shared backbone;
+  - a learned $f$, against hand-set anchors;
+  - a multi-variable conditioning set, against one price score;
+  - structural confidence;
+  - a cost-aware equity evaluation, against a 0 bps crypto primary.
 
-**Conflict with review notes.** Research Gap (Final Statement), Sub-gap 1 claim 4 reads "No allocation system puts cost inside the objective. Every one deducts it afterwards." The Guo et al. review note records that the cost term enters the objective linearly, and the FreQuant note records fee-adjusted rewards. The notes win. What survives is narrower: in the reviewed set, cost enters objectives as a constant rate, and I have not found a state- or depth-dependent cost inside an allocation objective. Contribution C4 already says this; the gap statement contradicts it.
+  It is also a second instance of an edge over equal weight shrinking as cost is charged, which is this pilot's pattern too (D3).
 
-**Proposed.** Add MRC to Prior Work Contrast and to the main-gap table in Research Gap (Final Statement) and Contribution C1. Restate the main gap's "what is missing" sentence in clause form. Revisit the self-rated novelty of 4 / 5. Whether MRC gets a full review note is a scope question, given the 2 November decision not to expand the survey; a contrast entry is the minimum the gap statement needs. Move the cutoff to 2026-11-27 for the targeted check, stated as targeted.
+**Near neighbours on the performance-reactive side**, read at summary level only:
+- a CSI 300 hierarchical system (arXiv 2510.21147, October 2025) whose PPO weights four agents on agent-performance state only;
+- Agent4Crypto (arXiv 2611.12269), with a PPO gate over trader styles.
+
+Both are published instances of the $B_3$ class. That matters more now, since $B_3$ is the strongest arm at the statutory fee.
+
+**Conflict with review notes.** Research Gap (Final Statement), Sub-gap 1 claim 4 reads "No allocation system puts cost inside the objective. Every one deducts it afterwards." The Guo et al. note records the cost term entering the objective linearly, and the FreQuant note records fee-adjusted rewards. The notes win. What survives: in the reviewed set, cost enters objectives as a constant rate, and I have not found a state- or depth-dependent cost inside an allocation objective. Contribution C4 already says this; the gap statement contradicts it.
+
+**Proposed.**
+- Add MRC to Prior Work Contrast and to the main-gap tables in Research Gap (Final Statement) and Contribution C1.
+- Restate the main gap in clause form, revisit the self-rated 4 / 5, and move the cutoff to 2026-11-27, stated as targeted.
 
 ### D7. Persistence: run PoC-B or formally descope C5
 
-PoC-B, the four-ETF reproduction that would turn Sub-gap 2 from a hypothesis into a result, has not been run. It was cut from the 25 October gate (PoC Build Plan §6), and RQ3 was withdrawn on 24 October. In the pilot, removing $P_t$ moves $P$ by +0.0008, and the stability of $\hat d$ over rolling windows, a named risk, is not reported. Gate 0.1 (quantile AR(1) on $L_t$) was also never run; the Build Plan marks it droppable, with contemporaneous conditioning as the default. **Proposed:** either schedule PoC-B as a bounded task in the implementation plan, or move C5 to future work in Contribution to Knowledge, and record Gate 0.1 as dropped in either case.
+PoC-B, the four-ETF reproduction that would turn Sub-gap 2 from a hypothesis into a result, has not been run. RQ3 was withdrawn on 24 October. In the pilot, removing $P_t$ moves $P$ by +0.0005, and the stability of $\hat d$ over rolling windows is not reported. Gate 0.1 (quantile AR(1) on $L_t$) was never run. **Proposed:** schedule PoC-B as a bounded task, or move C5 to future work in Contribution to Knowledge. Record Gate 0.1 as dropped either way.
 
 ### D8. Return basis: DC-41 supersedes five vault notes
 
-DC-41 (6 November) makes price-only `adj_close` against the ASPI primary, with `tr_close` against ASTRI as robustness, and the PoC follows it. Notes 11, 12 (line 152), 14, 17 and `_Proposal Notes Index` (line 234) still say `tr_close` against ASTRI is primary. **Proposed:** record DC-41 as the decision in those notes, keeping their reasoning as superseded text.
+DC-41 (6 November) makes price-only `adj_close` against the ASPI primary, with `tr_close` against ASTRI as robustness. The PoC follows it. Notes 11, 12 (line 152), 14 and 17 and `_Proposal Notes Index` (line 234) still say `tr_close` against ASTRI. **Proposed:** record DC-41 in those notes, keeping their reasoning as superseded text.
+
+### D9. $L_t$ measures "less liquid than usual for this counter", not "thin"
+
+**Evidence** (from the PoC's second review, *recomputed*). $L_t$ is z-scored within each counter's own expanding history. Across the 15 dev counters, the correlation between trading frequency and mean $L_t$ is −0.37. HUNT, traded on 61% of days, averages −0.21; SFIN, traded on 99%, averages the same −0.21. The orchestrator is fitted pooled across counters.
+
+**Why it is a research decision.** Research Gap (Final Statement) and SQ1 argue about thin counters: weight the price-derived agent down where the book is thin. The state variable as built mostly measures time variation inside a counter. Read as it stands, the pilot tests "is this counter quieter than its own normal", which is a different question.
+
+**Options.**
+- Keep $L_t$ as a within-counter deviation and restate SQ1 accordingly.
+- Add an as-of cross-sectional level next to it, for example the counter's expanding pooled rank on Amihud across the candidate set at $t$.
+- Condition on the float-adjusted stratum, which DC-36 already builds, though it uses whole-sample medians and would need an as-of version.
+
+Whichever is chosen goes into v2. It changes what SQ1 can claim more than any other open item.
+
+### D10. The orchestrator's objective and penalty shape the result
+
+**Evidence** (second review, not re-run here).
+- The FFORMA objective is linear in the weights, so its optimum is a corner held back only by $\phi$ and the L2 penalty. $P$ puts more than 0.8 on one agent on 52% of rows. In the long-short run its combined forecast has a higher squared error than $B_1$'s (0.640 against 0.550).
+- The state inputs are not standardised before the L2 penalty: training standard deviations are 1.05 for $L$, 0.24 for $V$ and 0.14 for $P$. In a long-short probe, standardising moved $O$ from −0.109 to +0.109 and $P$ from −0.231 to −0.209. So the oracle gap, the project's own "estimation cost" figure, is partly an artefact of the penalty.
+
+**Proposed.**
+- Standardise the state inputs as a correctness fix, declared in v2 with its before-and-after effect.
+- Decide in v2 whether the objective stays linear, recorded as a finding about FFORMA on this market, or becomes a squared-error or entropy-regularised form. That is a design change and needs the same declaration.
 
 ---
 
-## 2. Conflicts found, and which source wins
+## 3. Conflicts found, and which source wins
 
 | Item | Source A | Source B | Resolution |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | Cost inside the objective | Research Gap (Final Statement) Sub-gap 1 claim 4: no allocation system does it | Guo et al. note (cost enters the objective linearly); FreQuant note (fee-adjusted rewards) | **Notes win.** Rescope, see D6 |
 | Main gap, "nothing adapts influence to measured conditions" | Research Gap (Final Statement), cutoff 2026-03-09 | Market Regime Council, 2026 | Rescope to clauses, see D6 |
-| $\phi$ and exposure policy | PoC Specification Part 10: no value exists | PoC Build Plan §3 and note 07 Part 4: 0.05 and hold | **Build Plan and 07 win** (earlier and explicit). See D5 |
-| Volatility estimator | PoC Specification Part 10 and Part 13: to fix | Note 07 Part 4, Build Plan §3, PoC: Parkinson, frozen | Parkinson. Update Part 10 |
-| $L_t$ inputs and construction | Note 07, Research Gap (Final Statement), Matrices Status: PC1 incl. high-low range | PoC fix 1: equal-weight z-mean, no range | Ratify the PoC version as a declared deviation, see D4 |
-| EDGE | Research Gap (Final Statement), C4, PoC Spec Part 1: last resort, screening rule | DC-38: adopted as the main spread run; PoC config: candidate $L_t$ input | See D4 |
+| Position rule | Vault: not defined | PoC fix 14: long-only, decided 24 November after a probe | Record in v2, see D1 |
+| $\phi$ and exposure policy | PoC Specification Part 10 and the PoC's FIXES.md: open | PoC Build Plan §3 and note 07 Part 4: 0.05 and hold | **Build Plan and 07 win** (earlier and explicit). See D5 |
+| Volatility estimator | PoC Specification Parts 10 and 13: to fix | Note 07 Part 4, Build Plan §3, PoC: Parkinson, frozen | Parkinson. Update Part 10 |
+| $L_t$ recipe | Note 07, Research Gap (Final Statement), Matrices Status: PC1 incl. high-low range | PoC fix 1: equal-weight z-mean, no range | Ratify as a declared deviation, see D4 |
+| What $L_t$ measures | Research Gap (Final Statement), SQ1: thinness | PoC: within-counter deviation | See D9 |
+| EDGE | Research Gap (Final Statement), C4, PoC Spec Part 1: last resort, screening rule | DC-38: main spread run; PoC config: candidate $L_t$ input | See D4 |
 | Return basis | Notes 11, 12, 14, 17, Index: `tr_close` vs ASTRI | DC-41: `adj_close` vs ASPI | DC-41 (later, user decision) |
-| Conformal depth constraint | Note 07 Part 4 table: "no longer constrained" | Same note, "What 1250 days costs the thin strata", and PoC Spec Part 10: depth threshold | Depth threshold, which is also what the PoC implements |
+| Conformal depth constraint | Note 07 Part 4 table: "no longer constrained" | Same note's thin-strata section; PoC Spec Part 10: depth threshold | Depth threshold, as the PoC implements it |
 | Trade-count equalisation | Note 14: equalised before comparison | PoC: not equalised | Implement, see D3 |
-| Data-build decision 8, volatility return construction | PoC Data Build §8: open | PoC fixes 6 and 11: traded-day returns, one forward-return definition | Record as decided |
-| Data-build decisions 1 and 4 | PoC Data Build §8: not marked decided | DC-37 (closes admitted) and DC-38 (cleaned layer) | Mark decided |
+| Data-build decisions 1, 4 and 8 | PoC Data Build §8: open or unmarked | DC-37, DC-38; PoC fixes 6 and 11 (traded-day returns) | Mark decided |
+| FIXES.md | `Claude outputs/FIXES.md` (23 November, to fix 13) | Repository FIXES.md (to fix 14 and the second review) | Repository wins. Replace or delete the vault copy |
 
 ---
 
-## 3. Factual corrections
+## 4. Factual corrections
 
-**Per-counter depth is span, not trading days.** The vault's "median roughly 3,400 days, 10th percentile 1,081" (notes 12, PoC Specification, PoC Build Plan) matches `window_aligned_days`, the calendar span on the trading calendar: median 3,442, p10 1,081 over the 355 core (*recomputed*). Days actually traded are lower: median 2,723, p10 900, with 71 core securities under 1,250 traded days. For the 233 candidates the figures are median 3,130 and p10 2,241 traded days, and **none** is under 1,250 by the window end. Two consequences: the "thin tail that cannot supply a conformal window" sits almost entirely outside the candidate set, so inside the experiment the depth threshold bites only as-of on early rows (which is how FIXES fix 4 now applies it); and the "contribution is about the thin end" framing has to be scoped to what the candidate screen keeps, which is counters trading on at least 60% of days.
+**Per-counter depth is span, not trading days.** The vault's "median roughly 3,400 days, 10th percentile 1,081" (note 12, PoC Specification, PoC Build Plan) matches `window_aligned_days`, the calendar span: median 3,442 and p10 1,081 over the 355 core (*recomputed*). Days actually traded are lower: median 2,723 and p10 900, with 71 core securities under 1,250. For the 233 candidates it is median 3,130 and p10 2,241, and none is under 1,250 by the window end. So inside the experiment the conformal depth threshold bites only as-of on early rows. The "thin end" framing also has to be scoped to what the candidate screen keeps: counters trading on at least 60% of days.
 
-**The 46 against 359 residual closes.** Dataset Reconciliation §6 left it open. The API scrape has 334 per-security files: 292 .N, 21 .X, 17 .R, 2 .P and 2 .U (*recomputed* from the directory). So 313 voting and non-voting securities are shared, and every one matches an official symbol. 46 of 359 equity securities (12.8%) are absent from the API; 44 of the 357 in-window (12.3%), the other two being HDEV and SUGA; 5 of those still trade in 2026. The D22 breakdown "283 .N, 21 .X, 2 .P, 17 .R" is wrong: 323 is the company count in `all_companies.json`, not the file count. The 46, 44 and 12.8% figures can be quoted again, each with its denominator.
+**The 46 against 359 residual closes.** The API scrape has 334 per-security files: 292 .N, 21 .X, 17 .R, 2 .P and 2 .U (*recomputed*). So 313 voting and non-voting securities are shared, each matching an official symbol. 46 of 359 equity securities (12.8%) are absent from the API, and 44 of the 357 in-window (12.3%); the other two are HDEV and SUGA, which last traded in 2011. Five of the absent still trade in 2026. The D22 breakdown "283 .N, 21 .X, 2 .P, 17 .R" is wrong: 323 is the company count in `all_companies.json`, not the file count.
 
-**Contribution K5 still describes D22.** It quotes 323 securities and 829,070 observations. Since 24 October the panel is D27: 355 core, 233 candidates, 853,535 universe rows.
+**Contribution K5 still describes D22** (323 securities, 829,070 observations). Since 24 October the panel is D27: 355 core, 233 candidates, 853,535 universe rows.
 
-**Dataset Reconciliation §7, D17 profiling "not computed".** It is computed: `extracted/liquidity/strata.csv` and `extracted/profile/security_profile.csv`. Close the item.
+**Dataset Reconciliation §7, D17 profiling "not computed".** It is computed: `extracted/liquidity/strata.csv` and `extracted/profile/security_profile.csv`.
 
-**Free float has local measurement now.** Research Gap (Final Statement) infers thin float from an ownership study (institutional 66.1%, insider 5.7%). Item 17 gives it directly: median float 24.5% over 350 core securities, 51% under 25% (*recomputed*; DC-36). The measured figure is the stronger evidence.
+**Free float has local measurement now.** Research Gap (Final Statement) infers thin float from an ownership study. Item 17 measures it: median float 24.5% over 350 core securities, 51% under 25% (*recomputed*; DC-36).
 
-**Test span.** First test day is 2017-12-28, not "roughly mid-2018" (*recomputed*; folds anchored at 2026-06-30). Easter 2019, COVID and the 2022 crisis are all inside test blocks, as intended.
+**Test span.** The first test day is 2017-12-28, not "roughly mid-2018". The COVID fold runs 2020-01-29 to 2020-09-23 (*recomputed*).
 
-**Forecast combination dead zone.** The review note computes the $O(T^{-1/4})$ zone as about 0.23 at 374 days. At the 1,250-day training window it is about 0.17, and at the candidates' median traded depth of 3,130 about 0.13. With three agents equal weight is 0.33, with four 0.25. The note's conclusion, that the comparison should move to the index track, no longer follows.
+**Forecast combination dead zone.** The review note computes the $O(T^{-1/4})$ zone as about 0.23 at 374 days. At the 1,250-day training window it is about 0.17. With three agents equal weight is 0.33. The note's conclusion, that the comparison should move to the index track, no longer follows.
 
-**PoC README.** The "L_t inputs" row in the frozen-decisions table still lists the high-low range, the knee is given as 0.02 against the report's 0.150, and `config.py`'s $L_t$ comment still describes PC1. Documentation only.
-
----
-
-## 4. Dataset: what is solid, and what the build has to carry
-
-**Solid.** The regression suite passes 20 of 20 at the current build. Calendar 17 of 17 years matching the official count; close agreement with the API 99.93% over 817,322 rows; 516 of 516 corporate-action events mapped; split jumps removed at every material ex-date; shares outstanding within 1% of item 16 on 96.4% of security-years. Universes reproduce: 359 equity, 355 core, 233 candidate, DOCK excluded.
-
-**Risks the build has to handle**, counted over the 233 candidates inside the test span (*recomputed*):
-
-- **146 corporate actions with approximate ex-dates** (101 scrip, 45 rights), plus 57 rights and 7 bonus issues with measured dates. The README advises dropping or flagging a few days around them; the PoC does neither. Single-day returns there are label noise for every agent.
-- **Rights from 2022 are over-adjusted on thin counters.** The validation report shows the adjustment reducing the jump in only 18 of 37 material rights events from 2022, with the median absolute log return rising from 0.049 raw to 0.100 adjusted. These events are a subset of the above and should be masked rather than trusted.
-- **192 adjusted close-to-close moves above 35%** in 55 candidates, 65 of them at prices above Rs 1. There is no jump flag or winsorisation in the PoC.
-- **169 TradingView adjustment steps with no matching event**, in 17 securities. Possible missing corporate actions; worth a look at those 17 before they enter the confirmatory set.
-- **Block transfers.** 93 traded days from 2012 have stripped turnover above 20% of shares outstanding. DC limitations say liquidity measures should winsorise them; $L_t$'s turnover input does not.
-- **Tick-size break, January 2021.** DC-38 treats it as structural. The methodology lists two structural breaks (SLFRS 16 in 2019, the 2020 to 2023 price distortion) and not this one, though it affects the high-low range, $V_t$ on low-priced counters and any spread estimate.
-- **Price-only returns put 1,425 dividend ex-dates into the labels** as mechanical negative moves. Small, around a third of a percent of test rows, and paired across arms, so low priority, but it should be stated.
+**PoC README.**
+- Line 70 still lists the high-low range as an $L_t$ input.
+- Line 80 gives the $\phi$ knee as 0.02; the long-only report gives 0.050.
+- The $L_t$ comment in `config.py` still describes PC1 (also on the repository's own list).
 
 ---
 
-## 5. Housekeeping
+## 5. Data risks the build has to carry
 
-- **The 374-day figure is still in six review notes**, in their own-reading sections: Adaptive Conformal Inference (three places, including the step-size argument), Forecast combinations (four, including the dead-zone conclusion above), EDGE (two), Empirical Asset Pricing, Predicting Financial Market Stress, and the CSE quantitative-and-sentiment note. The match in the continuous-time execution note is a share count and is fine. The Literature Survey sheet carries 12 mirrored cells. Several are arguments rather than numbers, so this is a note revision, as Research Matrices Status already says.
-- **Em dashes** remain in Research Matrices Status (50), the coherence audit (51), PoC Specification (38), Research Papers Grid (24), `_Corpus Index` (37, generated, so the source properties need it), two review notes (The Evolution of RL, 5; FinVision, 2) and one each in Dataset Profile, Data Library Profile and Data Cleaning Checklist. The three workbooks have none.
-- **Absolutes.** "nobody designed and nobody analysed" appears in Research Gap (Final Statement) line 22 and Research Gap line 60. Sub-gap 1 claim 4 is covered in D6.
-- **The coherence audit can be closed.** Its four actions were done on 18 October (Matrices Status). The four remaining "Not recorded in the note" cells in the survey sheet are bibliographic and accurate. The only live item is the 374 cells above.
-- **Two gap documents both carry `status: current`.** Note 07 is written against Research Gap (Final Statement). Marking Research Gap.md as the working record would stop the two drifting.
+**Solid.**
+- The regression suite passes 20 of 20, and the calendar matches the official count on 17 of 17 years.
+- Close agreement with the API is 99.93% over 817,322 rows, and 516 of 516 corporate-action events are mapped.
+- Shares outstanding are within 1% of item 16 on 96.4% of security-years.
+- The universes reproduce: 359 equity, 355 core, 233 candidate.
+
+**Risks**, counted over the 233 candidates in the test span (*recomputed*):
+- **146 corporate actions with approximate ex-dates** (101 scrip, 45 rights). The README advises dropping or flagging a few days around them; the PoC does neither.
+- **Rights from 2022 are over-adjusted on thin counters.** The adjustment reduces the jump in only 18 of 37 material events, and the median absolute log return rises from 0.049 raw to 0.100 adjusted. Mask these rather than trust them.
+- **192 adjusted moves above 35%** in 55 candidates, 65 of them above Rs 1. The PoC has no jump flag or winsorisation.
+- **169 TradingView steps with no matching event**, in 17 securities: possible missing corporate actions. Check those 17 before they enter the confirmatory set.
+- **Block transfers:** 93 traded days with stripped turnover above 20% of shares outstanding. $L_t$'s turnover input does not winsorise them.
+- **The tick-size break of January 2021** is structural under DC-38, but the methodology does not list it. It affects the high-low range, $V_t$ and any spread estimate.
+- **1,425 dividend ex-dates** enter price-only labels as mechanical drops. Low priority, since they are paired across arms.
+
+**PoC defects already on the repository's list**, worth carrying into the build plan because two of them touch causality:
+- $A_V$'s signal at $t$ uses the variance forecast for $t$ rather than $t+1$.
+- On thin counters the last training row can resolve inside the test window (no purge gap).
+- `build_state`'s `ret_adj` binding can stop an `--all` run.
+- A5 prints PASS unconditionally.
+
+---
+
+## 6. Housekeeping
+
+- **The 374-day figure is still in six review notes**, in their own-reading sections: Adaptive Conformal Inference (three places), Forecast combinations (four), EDGE (two), Empirical Asset Pricing, Predicting Financial Market Stress, and the CSE quantitative-and-sentiment note. The Literature Survey sheet carries 12 mirrored cells. Several are arguments rather than numbers, so this needs a revision of each note, not a find-and-replace.
+- **Em dashes:**
+  - working docs: Research Matrices Status (50), the coherence audit (51), PoC Specification (38), Research Papers Grid (24);
+  - `_Corpus Index` (37, generated, so the fix belongs in the source properties);
+  - review notes: The Evolution of RL (5), FinVision (2);
+  - one each in Dataset Profile, Data Library Profile and Data Cleaning Checklist.
+- **Absolutes:** "nobody designed and nobody analysed" in Research Gap (Final Statement) line 22 and Research Gap line 60.
+- **The coherence audit can be closed.** Its actions were done on 18 October; the only live item is the 374 cells.
+- **Two gap documents both carry `status: current`.** Note 07 is written against Research Gap (Final Statement); marking Research Gap.md as the working record would stop the two drifting.
 - **PoC Specification Part 10** still shows the universe as "fixed but contested". Dataset Reconciliation settled it on 1 November.
 
 ---
 
-## 6. Suggested order
+## 7. Suggested order
 
-1. Take D1 and D2 first. Every other amendment goes into the v2 block they create.
-2. D5(a), D8 and the Section 2 table: corrections that do not need a decision.
-3. D3, D4 and D5(b, c): the substantive design choices, recorded in v2 with dates.
-4. D6: update the gap statement and contrast table before anything is written in the report.
-5. D7: schedule or descope.
-6. Section 4 masks and flags go into the data layer before the confirmatory run; Section 5 can run alongside the build.
+1. D1 and D2 first: every other amendment goes into the v2 block they create.
+2. D3 and D9 next. Each changes what the headline means: the cost level decides the pilot's direction, and $L_t$'s definition decides what SQ1 can claim.
+3. D4, D5 and D10 as recorded design choices in v2. D8 and the Section 3 table are corrections that need no decision.
+4. D6 before anything is written in the report. D7 scheduled or descoped.
+5. The Section 5 masks and the two causality defects before the confirmatory run. Section 6 alongside the build.
 
-The agent set and the conditioning set remain provisional throughout, and the pilot result does not change that.
+The agent set and the conditioning set remain provisional throughout, and the pilot does not change that.
 
 ---
 
 **Sources outside the vault.**
-- Pei, Ge, Zheng and Cartlidge, *Market Regime Council for Dynamic Credit Assignment in Multi-Agent LLM Decision Systems*, arXiv 2605.24490. https://arxiv.org/abs/2605.24490
-- *Hierarchical AI Multi-Agent Fundamental Investing: Evidence from China's A-Share Market*, arXiv 2510.21147. https://arxiv.org/abs/2510.21147
-- *Agent4Crypto*, arXiv 2611.12269. https://arxiv.org/abs/2611.12269
 - Colombo Stock Exchange, Transaction Costs. https://www.cse.lk/pages/transaction-costs/transaction-costs.component.html
-- EconomyNext, on the removal of the 0.3% share transaction levy and the 0.82% total. https://economynext.com/sri-lanka-share-trading-costs-still-high-volumes-low-3589/
+- EconomyNext, on the removal of the 0.3% share transaction levy. https://economynext.com/sri-lanka-share-trading-costs-still-high-volumes-low-3589/
+- Daily Mirror, CSE to introduce regulated short selling via stock borrowing and lending from 6 November 2023. https://www.dailymirror.lk/print/business-news/CSE-to-introduce-regulated-short-selling-via-stock-borrowing-and-lending-from-Nov-6/273-270014
+- Pei, Ge, Zheng and Cartlidge, Market Regime Council, arXiv 2605.24490. https://arxiv.org/abs/2605.24490
+- Hierarchical AI Multi-Agent Fundamental Investing, arXiv 2510.21147. https://arxiv.org/abs/2510.21147
+- Agent4Crypto, arXiv 2611.12269. https://arxiv.org/abs/2611.12269
 
-**Related notes.** [[Research Gap (Final Statement)]], [[Contribution to Knowledge]], [[PoC Specification]], [[PoC Build Plan]], [[Dataset Reconciliation 2026-11-01]], [[07 Research Questions, Aim and Objectives]], [[14 Evaluation and Experimental Design]], [[02-11-2026]], `Claude outputs/FIXES.md`.
+**Related notes.** [[Research Gap (Final Statement)]], [[Contribution to Knowledge]], [[PoC Specification]], [[PoC Build Plan]], [[Dataset Reconciliation 2026-11-01]], [[07 Research Questions, Aim and Objectives]], [[14 Evaluation and Experimental Design]], [[02-11-2026]]; fyp-poc `FIXES.md` and `acceptance.txt` at 9845346.
