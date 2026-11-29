@@ -148,6 +148,11 @@ The one stable liquidity effect is the coupling on $A_T$: removing it costs 0.02
 
 ### D5. Abstention is exercised for one agent only; $\phi$ and the exposure policy are not open
 
+> `[DECIDED 29 NOVEMBER 2026]` (a) to (c) adopted. Written into note 07 Part 4A as A5.
+> - **(a)** $\phi = 0.05$ and hold are recorded as the v1 values. PoC Specification Part 10 (rows for $\phi$, exposure and the volatility estimator, with pointers on the margin, $L_t$ and universe rows) and Part 13 (items 1 and 2) are corrected, as is the "Still open" list in the fyp-poc FIXES.md.
+> - **(b)** $A_V$ and $A_L$ abstain when they do no better than their own naive benchmark over a trailing window. For $A_L$: loss ratio $\ge 1$ against a coin flip over 125 calls. For $A_V$: rolling QLIKE no better than trailing historical variance over 250 days. On the pilot they would abstain on 43% and 39% of their rows, and the system on 8.4%.
+> - **(c)** $U2 \ge 1$ is unchanged in v1 and v2, and its pilot behaviour is reported as a finding.
+
 **Evidence.**
 - Coverage is 1.000 in every arm, because only $A_T$ has an abstention rule. C3, the abstention channel, is therefore untested beyond $A_T$, and the exposure policy has no effect in the pilot.
 - The one rule that exists removes the most accurate channel: $A_T$ abstains on about 53% of usable rows under $U2 \ge 1$, with a hit rate of 0.5345 on those rows, above $A_V$ (0.4992) and $A_L$ (0.5109) on all of theirs.
@@ -319,7 +324,7 @@ Whichever is chosen goes into v2. It changes what SQ1 can claim more than any ot
 
 1. ~~D1 and D2 first.~~ Done 29 November: note 07 Part 4A. Every later decision goes into its amendments register.
 2. ~~D3 and D9 next.~~ Done 29 November: note 07 Part 4A, A4 and A6. C4 (cost inside the objective) is split out as A8 and still open.
-3. D4, D5 and D10 as recorded design choices in v2. D8 and the Section 3 table are corrections that need no decision.
+3. D4 and D10 as recorded design choices in v2 (D5 done 29 November, A5). D8 and the Section 3 table are corrections that need no decision.
 4. D6 before anything is written in the report. D7 scheduled or descoped.
 5. The Section 5 masks and the two causality defects before the confirmatory run. Section 6 alongside the build.
 

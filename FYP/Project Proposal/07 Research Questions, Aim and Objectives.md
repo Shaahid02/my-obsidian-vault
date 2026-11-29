@@ -198,7 +198,7 @@ The 10th-percentile counter carries **1,081 trading days**, less than one traini
 ## Part 4A. Pre-registration v2, after the pilot
 
 > [!IMPORTANT]
-> `[ADDED 29 NOVEMBER 2026]` Opened because the 15-counter PoC run has been executed and its results seen, under both position rules. Every change from Part 4 made after that point is listed in the amendments register below, with its date, its reason, and whether a pilot result was seen before it was decided. Decided on 29 November: the pilot and confirmatory split, including every reporting commitment below ([[Pre-Implementation Research Closure 2026-11-27]] D1), the v2 decision rule (D2), the cost specification (D3), and the two-component liquidity state (D9). Rows marked **PENDING** must be resolved, and this block frozen with a date, **before any confirmatory run**. Part 4 is v1 and stays as written.
+> `[ADDED 29 NOVEMBER 2026]` Opened because the 15-counter PoC run has been executed and its results seen, under both position rules. Every change from Part 4 made after that point is listed in the amendments register below, with its date, its reason, and whether a pilot result was seen before it was decided. Decided on 29 November: the pilot and confirmatory split, including every reporting commitment below ([[Pre-Implementation Research Closure 2026-11-27]] D1), the v2 decision rule (D2), the cost specification (D3), the two-component liquidity state (D9), and the abstention rules (D5). Rows marked **PENDING** must be resolved, and this block frozen with a date, **before any confirmatory run**. Part 4 is v1 and stays as written.
 
 ### Pilot and confirmatory runs
 
@@ -220,7 +220,7 @@ The 10th-percentile counter carries **1,081 trading days**, less than one traini
 | A3 | Decision rule replaced by the v2 rule below | 29 Nov 2026 | **Decided** | The v1 margin could not be met by an effect that would plausibly occur, see below | Yes |
 | A4 | Cost: the statutory CSE fee of 112 bps per side, per unit of position change, is the primary cost. A sweep is reported; trade-count-equalised comparisons are reported. Details below | 29 Nov 2026 | **Decided** | At 50 bps, the pilot's primary, the direction of $P$ against $B_1$ reverses inside the plausible cost range: every arm breaks even between 57 and 67 bps per side | Yes |
 | A8 | Cost inside the decision objective (C4, PoC Specification §6.5) | | **PENDING** | Split out of A4: building it is a design change, not a cost assumption | |
-| A5 | Abstention rules for $A_V$ and $A_L$; whether $U2 \ge 1$ stays for $A_T$ | | **PENDING** (D5) | | |
+| A5 | $A_V$ and $A_L$ gain abstention rules, on the same principle as $A_T$'s: abstain when the agent does no better than its own naive benchmark. $A_T$'s $U2 \ge 1$ is unchanged. Details below | 29 Nov 2026 | **Decided** | Only $A_T$ could abstain, so coverage was 1.000 in every arm, the exposure policy never applied, and C3 was untested beyond one agent | Yes |
 | A6 | The liquidity state has two components: $L_t$, the within-counter deviation as in A2, plus a new as-of cross-sectional level $\Lambda_t$. Details below | 29 Nov 2026 | **Decided** | $L_t$ is z-scored within each counter, so it cannot separate thin counters from liquid ones under a pooled fit (correlation of trading frequency with mean $L_t$: −0.37 on the pilot). SQ1's execution half and the cost channel depend on the level | Yes, including a development diagnostic on $A_T$'s accuracy (closure note D9) |
 | A7 | Standardising the state inputs before the L2 penalty; the form of the FFORMA objective | | **PENDING** (D10) | | |
 
@@ -247,6 +247,30 @@ The 10th-percentile counter carries **1,081 trading days**, less than one traini
 - **What is reported for SQ1.** The A3 sensitivity sweep for both $L_t$ and $\Lambda_t$; the ablations $P - L$ and $P - \Lambda$; and $A_T$'s hit rate by tercile of each, so that the pilot diagnostic below is either confirmed or overturned on the confirmatory set.
 
 **Why both, in the order the evidence came.** Development diagnostic on the pilot only (closure note D9; 15 counters, standard errors clustered by counter). $A_T$'s directional hit rate rose with within-counter deterioration (+1.1 points per SD, SE 0.3) and was, if anything, higher on thinner counters (−0.7 points per SD of liquidity level, SE 0.4); the two components correlate at −0.10. *My reading:* stale prices on thinly traded counters move in predictable runs, which raises apparent accuracy while raising cost and lowering how tradable the signal is. A within-counter $L_t$ alone cannot represent that trade-off under a pooled fit. This is a direction from 15 counters, not a result, and it is what the confirmatory run tests.
+
+### The abstention rules (A5)
+
+**One principle for every agent: an agent abstains on a row when, over a trailing window of its own resolved calls, it has done no better than the naive benchmark for what it forecasts.** The thresholds are the break-even points, 1 for a ratio and 0 for a loss difference, so no new tuned value is introduced. Each window ends at $t - 1$, so only outcomes resolved by $t$ are used.
+
+| Agent | What it forecasts | Naive benchmark | Abstains when | Window |
+|---|---|---|---|---|
+| $A_T$ | Next traded return | Random walk ("tomorrow is like today") | Theil's $U2 \ge 1$. **Unchanged from v1** | 125 resolved forecasts (`AT_U2_WINDOW`) |
+| $A_L$ | Direction of the next traded return | A coin flip, error rate 0.5 | Rolling loss ratio $\ge 1$: its directional error rate is at or above a coin flip's. This is the quantity already computed as its raw confidence | 125 resolved calls (`AL_LOSS_WINDOW`), at least 40 |
+| $A_V$ | Next day's variance, behind its exposure brake | Trailing 250-day historical variance of traded-day returns, information to $t - 1$ | The rolling mean QLIKE loss of its forecast, minus that of the benchmark, is $\ge 0$: the GJR-GARCH (or EWMA fallback) forecast does no better than historical variance | 250 resolved traded days, at least 60, as for the QLIKE fallback |
+
+**What is unchanged.**
+- Abstention routes as in the pilot: an abstaining agent gets the floor $\phi = 0.05$ and leaves the softmax share; `unparseable` and `no_data` still take a hard zero.
+- When no agent is `ok`, the system abstains and the existing position is held.
+- Each agent's confidence mechanism for $C_{i,t}$ (SQ2) is untouched. The rule reads the same competence measure; it does not replace the confidence score.
+
+**$U2 \ge 1$ stays, in v1 and in v2.** The pilot finding is reported as a finding about the criterion, not acted on: $A_T$ abstained on about 55% of its rows, yet had a hit rate of 0.5345 on those rows, above $A_V$ and $A_L$ on all of theirs. My reading is that $U2$ scores the size of the return forecast against a random walk, while the vote uses only its sign. A forecast can lose on size and still be right on direction. Any $A_T$ rule built on that would be a further declared amendment, run as a separate arm, and none is registered.
+
+**What the rules do on the pilot** (development data, estimated outside the PoC code):
+- $A_L$ would abstain on 43% of its `ok` rows, and $A_V$ on 39%.
+- $A_V$ abstains on most rows of the thinnest counters: RCH 100%, HUNT 88%, SOY 78%. That fits GARCH struggling where trading is intermittent.
+- No agent would be `ok` on 8.4% of rows with evidence, so the hold policy now matters, and the C3 evaluation of abstention economics has rows to work on.
+
+These are descriptions of how often the rules fire, not results, and they are not used to tune the rules.
 
 Unchanged from v1 and not amendments: $\phi = 0.05$ as the primary floor, abstained days held at the existing position, and the Parkinson volatility estimator (Part 4 table).
 
@@ -333,10 +357,11 @@ This is the table the 11 October gate asked for, and the one slide 7 and slide 1
 | Decision rule for the confirmatory run | A3: annualised excess net return on an equal-capital book of at least 1.12% a year, and HAC and stationary-bootstrap tests at $p < 0.05$. Part 4A |
 | Cost | A4: 112 bps per side, the statutory CSE fee, is primary; a sweep from 0 to 212 bps is reported; trade-count-equalised comparisons are reported. Part 4A |
 | Liquidity state | A6: within-counter $L_t$ plus an as-of cross-sectional level $\Lambda_t$; the coupling on $A_T$ stays on $L_t$. SQ1's wording is unchanged. Part 4A |
+| Abstention | A5: every agent abstains when no better than its own naive benchmark over a trailing window; $A_T$'s $U2 \ge 1$ is unchanged. $\phi = 0.05$ and hold confirmed as the v1 values. Part 4A |
 
 ### Still open
 
-Three amendments in Part 4A (A5, A7 and A8), plus the ratification of A2 and the 2023 cess check under A4. All must be resolved and the block frozen before the confirmatory run. One consistency item is carried forward, in Part 7.
+Two amendments in Part 4A (A7 and A8), plus the ratification of A2 and the 2023 cess check under A4. All must be resolved and the block frozen before the confirmatory run. One consistency item is carried forward, in Part 7.
 
 ---
 
