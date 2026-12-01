@@ -1,5 +1,6 @@
 ---
-status: current
+status: closed
+closed: 2026-11-29
 revised: 2026-10-18
 written_against: 59 reviews; Literature Survey Matrix.xlsx
 tags:
@@ -7,6 +8,9 @@ tags:
   - audit
 ---
 # Literature Survey Matrix, coherence audit against the notes
+
+> [!success] Closed, 29 November 2026
+> All four actions in *Suggested order of work* were carried out on 18 October 2026 and are recorded as the second to sixth amendments in the workbook's Read Me sheet. The last live item, twelve cells still carrying the superseded 374-day per-counter figure, was corrected on 29 November 2026 in both `Literature Survey Matrix.xlsx` and `Consolidated Research Matrix.xlsx`, alongside the six review notes they mirror; the Read Me records it as the 29 November amendment. The audit below is kept as written, as the record of the state the matrix was in on 18 October. Its own limits still apply: it checked the matrix against the notes, not either against the papers.
 
 *18 October 2026. Every row of `Matrices/Literature Survey Matrix.xlsx` checked against the literature review note its "My Note" column links to. This audits whether the matrix still reflects the notes. It does not re-verify either against the source papers.*
 
@@ -18,7 +22,7 @@ The affected rows are P01, P02, P03, P05, P06, P07, and then P26 through P52 alm
 
 ## The pattern underneath it
 
-The in-sync rows are **P04 and P08 to P25**, a contiguous block of 18. Essentially everything outside that block shows drift. That is the signature of a matrix populated in batches against different generations of the notes, rather than scattered individual errors. The Read Me's own provenance line says content is "drawn from the vault's own literature review notes, quoting my phrasing" — where the phrasing no longer exists in the note, the cell is quoting a superseded draft.
+The in-sync rows are **P04 and P08 to P25**, a contiguous block of 18. Essentially everything outside that block shows drift. That is the signature of a matrix populated in batches against different generations of the notes, rather than scattered individual errors. The Read Me's own provenance line says content is "drawn from the vault's own literature review notes, quoting my phrasing". Where the phrasing no longer exists in the note, the cell is quoting a superseded draft.
 
 ## The worked example
 
@@ -62,60 +66,60 @@ Two things this audit does **not** establish: whether any note is correct about 
 
 | Row | Verdict | Limitations cell | Quotes absent | Quotes drifting | Other cells claiming the note is silent |
 | --- | --- | --- | --- | --- | --- |
-| P01 | STALE | **false** | 2 | 3 | — |
-| P02 | STALE | **false** | 2 | 2 | — |
-| P03 | STALE | **false** | 7 | 3 | — |
-| P04 | IN SYNC | ok | 0 | 0 | — |
-| P05 | STALE | **false** | 2 | 2 | — |
-| P06 | STALE | **false** | 2 | 1 | — |
-| P07 | STALE | **false** | 3 | 3 | — |
-| P08 | IN SYNC | ok | 0 | 0 | — |
-| P09 | IN SYNC | ok | 0 | 0 | — |
-| P10 | IN SYNC | ok | 0 | 0 | — |
-| P11 | IN SYNC | ok | 0 | 0 | — |
-| P12 | IN SYNC | ok | 0 | 0 | — |
-| P13 | IN SYNC | ok | 0 | 0 | — |
+| P01 | STALE | **false** | 2 | 3 | none |
+| P02 | STALE | **false** | 2 | 2 | none |
+| P03 | STALE | **false** | 7 | 3 | none |
+| P04 | IN SYNC | ok | 0 | 0 | none |
+| P05 | STALE | **false** | 2 | 2 | none |
+| P06 | STALE | **false** | 2 | 1 | none |
+| P07 | STALE | **false** | 3 | 3 | none |
+| P08 | IN SYNC | ok | 0 | 0 | none |
+| P09 | IN SYNC | ok | 0 | 0 | none |
+| P10 | IN SYNC | ok | 0 | 0 | none |
+| P11 | IN SYNC | ok | 0 | 0 | none |
+| P12 | IN SYNC | ok | 0 | 0 | none |
+| P13 | IN SYNC | ok | 0 | 0 | none |
 | P14 | STALE | ok | 8 | 2 | Sentiment Handling, Fundamental / RAG Handling |
-| P15 | IN SYNC | ok | 0 | 0 | — |
-| P16 | IN SYNC | ok | 0 | 0 | — |
-| P17 | IN SYNC | ok | 0 | 0 | — |
-| P18 | IN SYNC | ok | 0 | 0 | — |
-| P19 | IN SYNC | ok | 0 | 0 | — |
-| P20 | IN SYNC | ok | 0 | 0 | — |
-| P21 | IN SYNC | ok | 0 | 0 | — |
-| P22 | IN SYNC | ok | 0 | 0 | — |
-| P23 | IN SYNC | ok | 0 | 0 | — |
-| P24 | IN SYNC | ok | 0 | 0 | — |
-| P25 | IN SYNC | ok | 0 | 0 | — |
+| P15 | IN SYNC | ok | 0 | 0 | none |
+| P16 | IN SYNC | ok | 0 | 0 | none |
+| P17 | IN SYNC | ok | 0 | 0 | none |
+| P18 | IN SYNC | ok | 0 | 0 | none |
+| P19 | IN SYNC | ok | 0 | 0 | none |
+| P20 | IN SYNC | ok | 0 | 0 | none |
+| P21 | IN SYNC | ok | 0 | 0 | none |
+| P22 | IN SYNC | ok | 0 | 0 | none |
+| P23 | IN SYNC | ok | 0 | 0 | none |
+| P24 | IN SYNC | ok | 0 | 0 | none |
+| P25 | IN SYNC | ok | 0 | 0 | none |
 | P26 | STALE | **false** | 6 | 2 | Key Results |
-| P27 | STALE | **false** | 10 | 7 | — |
-| P28 | STALE | **false** | 8 | 0 | — |
-| P29 | STALE | **false** | 2 | 0 | — |
-| P30 | STALE | **false** | 1 | 3 | — |
-| P31 | STALE | **false** | 3 | 1 | — |
-| P32 | STALE | **false** | 7 | 2 | — |
-| P33 | STALE | **false** | 5 | 1 | — |
-| P34 | STALE | **false** | 5 | 1 | — |
-| P35 | DRIFTED | **false** | 1 | 1 | — |
-| P36 | STALE | **false** | 6 | 4 | — |
-| P37 | STALE | **false** | 10 | 2 | — |
-| P38 | DRIFTED | **false** | 0 | 0 | — |
-| P39 | STALE | **false** | 4 | 0 | — |
-| P40 | DRIFTED | **false** | 1 | 0 | — |
-| P41 | DRIFTED | **false** | 0 | 0 | — |
-| P42 | STALE | **false** | 4 | 3 | — |
-| P43 | STALE | **false** | 6 | 1 | — |
-| P44 | STALE | **false** | 1 | 2 | — |
-| P45 | STALE | **false** | 3 | 3 | — |
+| P27 | STALE | **false** | 10 | 7 | none |
+| P28 | STALE | **false** | 8 | 0 | none |
+| P29 | STALE | **false** | 2 | 0 | none |
+| P30 | STALE | **false** | 1 | 3 | none |
+| P31 | STALE | **false** | 3 | 1 | none |
+| P32 | STALE | **false** | 7 | 2 | none |
+| P33 | STALE | **false** | 5 | 1 | none |
+| P34 | STALE | **false** | 5 | 1 | none |
+| P35 | DRIFTED | **false** | 1 | 1 | none |
+| P36 | STALE | **false** | 6 | 4 | none |
+| P37 | STALE | **false** | 10 | 2 | none |
+| P38 | DRIFTED | **false** | 0 | 0 | none |
+| P39 | STALE | **false** | 4 | 0 | none |
+| P40 | DRIFTED | **false** | 1 | 0 | none |
+| P41 | DRIFTED | **false** | 0 | 0 | none |
+| P42 | STALE | **false** | 4 | 3 | none |
+| P43 | STALE | **false** | 6 | 1 | none |
+| P44 | STALE | **false** | 1 | 2 | none |
+| P45 | STALE | **false** | 3 | 3 | none |
 | P46 | STALE | **false** | 4 | 2 | Link / DOI, Dataset(s) & Period, Key Results |
-| P47 | STALE | **false** | 3 | 4 | — |
-| P48 | DRIFTED | **false** | 0 | 1 | — |
-| P49 | DRIFTED | **false** | 0 | 0 | — |
-| P50 | STALE | **false** | 5 | 2 | — |
-| P51 | STALE | **false** | 5 | 1 | — |
+| P47 | STALE | **false** | 3 | 4 | none |
+| P48 | DRIFTED | **false** | 0 | 1 | none |
+| P49 | DRIFTED | **false** | 0 | 0 | none |
+| P50 | STALE | **false** | 5 | 2 | none |
+| P51 | STALE | **false** | 5 | 1 | none |
 | P52 | STALE | **false** | 14 | 3 | Key Results |
-| P54 | STALE | ok | 3 | 4 | — |
-| P55 | DRIFTED | ok | 3 | 1 | — |
+| P54 | STALE | ok | 3 | 4 | none |
+| P55 | DRIFTED | ok | 3 | 1 | none |
 | P56 | STALE | ok | 10 | 6 | Citation |
 | P57 | STALE | ok | 13 | 3 | Citation, Venue / Type, Link / DOI |
 | P58 | STALE | ok | 4 | 0 | Sentiment Handling, Liquidity & Friction Handling |

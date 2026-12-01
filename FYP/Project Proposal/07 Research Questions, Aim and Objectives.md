@@ -235,7 +235,7 @@ The 10th-percentile counter carries **1,081 trading days**, less than one traini
 
 **Two components, two questions.** $L_t$ asks "is this counter less liquid than its own normal?", which is SQ1's *when liquidity deteriorates*. $\Lambda_t$ asks "how thin is this counter against the market today?", which sets what a trade costs and what the price series means.
 
-- **$L_t$, within-counter deviation.** Unchanged from the pilot: the equal-weighted mean of signed, expanding-z-scored Amihud, turnover ratio and zero-return frequency (A2, ratification still pending). The liquidity-to-reliability coupling $g(\cdot)$ on $A_T$ stays on $L_t$, as in the pilot, where it was the one liquidity effect that kept its sign under both position rules.
+- **$L_t$, within-counter deviation.** Unchanged from the pilot: the equal-weighted mean of signed, expanding-z-scored Amihud, turnover ratio and zero-return frequency (A2, ratified 29 November). The liquidity-to-reliability coupling $g(\cdot)$ on $A_T$ stays on $L_t$, as in the pilot, where it was the one liquidity effect that kept its sign under both position rules.
 - **$\Lambda_t$, as-of cross-sectional level.** On each date $t$:
   1. The eligible set is every equity security in `security_master.csv` with at least 60 traded days in the trailing 250 trading days ending at $t$. It is deliberately not the candidate universe, which was defined on whole-window criteria and would leak future information into the ranking.
   2. For each eligible security, compute the three $L_t$ inputs over the same trailing window, using the same input definitions: Amihud (median over traded days), turnover ratio (mean) and zero-return frequency.

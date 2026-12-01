@@ -2,7 +2,7 @@
 date: 2026-10-20
 revised: 2026-10-20 (merged with cross-check)
 type: build-checklist
-project: FYP — Multi-Agent Financial Decision Systems for the CSE
+project: FYP, Multi-Agent Financial Decision Systems for the CSE
 source: [[Dataset Profile 2026-10-20]], [[Data Library Profile Items 01-39]], docs/checklist_crosscheck_2026-10-20.md
 tags: [fyp, dataset, data-quality, build]
 ---

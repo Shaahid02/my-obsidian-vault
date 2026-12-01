@@ -30,13 +30,16 @@ paired test of P against B1.
 | 11 V_t and P_t measurement | +0.2491 | +0.1114 | +0.1407 | -0.0826 | +0.0928 | +0.1522 | 0.441 | 0.062 | FAIL |
 | 12 A_T standardised ridge | +0.1752 | -0.1199 | +0.0921 | -0.2312 | -0.1084 | +0.0529 | 0.542 | 0.016 | FAIL |
 | 13 housekeeping | +0.1752 | -0.1199 | +0.0921 | -0.2307 | -0.1087 | +0.0527 | 0.542 | 0.016 | FAIL |
+| 14 long-only positions | +0.1557 | +0.1286 | +0.1686 | +0.1723 | +0.2355 | -0.0508 | 0.542 | 0.845 | FAIL |
 
 The HAC p-values before step 10 were computed on panel rows and are not comparable with
 those after it; see fix 10.
 
 ## Which defects carried the result
 
-Three fixes moved P by more than 0.05, and they did so for different reasons.
+Fix 14 is not a defect fix but a change to the position rule, and it moved P more than
+any defect did (-0.231 to +0.172). It is described under its own heading below. Among the
+defect fixes, three moved P by more than 0.05, and they did so for different reasons.
 
 - **Fix 2 (abstention routing), P -0.015 to -0.345.** The largest single movement. Before
   it, an abstaining agent was weighted as if it were in state ok. Routing abstention as
@@ -146,38 +149,107 @@ guards for duplicate dates, mismatched agent and state dates, and missing agents
 labels for the cost sweep (sums, seed 0), the parameter sweeps (last 8 folds, seed 0,
 with B1 and P printed for the same folds) and the identical hold and flat rows.
 
+**14. Positions are long only.** Decided 24 November 2026 by the project owner, after the
+second review. The arms used to take the signed combined view as the position, so roughly
+half of every arm's position-rows were short, and the short side earned about 40% of B1's
+gross return. Sri Lankan financial press reports that the CSE introduced regulated short
+selling through stock borrowing and lending only from 6 November 2023, and it is
+restricted, while the test windows run from late 2017. The position is now max(view, 0):
+a negative view means flat. The view itself stays signed, so hit rate and MCC still score
+the combined forecast, while returns, cost and turnover score the position. The fitting
+objective is unchanged. `Orchestrator.propose` returns the floored allocation too, since
+that is the hook the cost-aware extension (§6.5) would price.
+
+**Disclosure.** The change was made after a review probe showed that flooring positions at
+zero reorders the arms on the dev universe in P's favour. The market-structure reason does
+not depend on that probe, but the order of events means the dev-universe long-only result
+below is not confirmatory. The full-universe run is where the long-only rule is tested
+without having been seen first. The long-short figures are kept in the next section as a
+record of what the rule changed.
+
+Also in this commit: the report's DIRECTION line is stated whichever side of B1 the
+proposal falls, including when no test supports it.
+
 ## The full run after all fixes
 
-Five seeds, sweeps on. Mean per fold over 16 folds and five seeds, 50 bps.
+Five seeds, sweeps on. Mean per fold over 16 folds and five seeds, 50 bps, long-only
+positions.
 
-| arm | net | gross | cost | hit | MCC | params |
-|---|---:|---:|---:|---:|---:|---:|
-| B1 equal weight | +0.1752 | +1.3952 | 1.2201 | 0.5333 | +0.0672 | 0 |
-| B2 static learned | -0.1198 | +1.6462 | 1.7660 | 0.5309 | +0.0679 | 2 |
-| B3 discounted inverse-MSE | +0.0921 | +1.1417 | 1.0497 | 0.5263 | +0.0502 | 0 |
-| P state-conditioned | -0.2308 | +1.4990 | 1.7297 | 0.5357 | +0.0686 | 11 |
-| O oracle | -0.1087 | +1.4175 | 1.5262 | 0.5342 | +0.0628 | 11 |
+| arm | net | gross | cost | turnover | hit | MCC | params |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B1 equal weight | +0.1557 | +0.7938 | 0.6382 | 128 | 0.5333 | +0.0672 | 0 |
+| B2 static learned | +0.1287 | +1.0319 | 0.9032 | 181 | 0.5309 | +0.0679 | 2 |
+| B3 discounted inverse-MSE | +0.1686 | +0.6751 | 0.5065 | 101 | 0.5263 | +0.0502 | 0 |
+| P state-conditioned | +0.1722 | +1.0014 | 0.8291 | 166 | 0.5357 | +0.0686 | 11 |
+| O oracle | +0.2355 | +0.9509 | 0.7153 | 143 | 0.5342 | +0.0628 | 11 |
 
-Pre-registered rule: FAIL on both halves. Median per-fold delta -0.286 against a baseline
-IQR of 0.683. Daily P&L difference: HAC p 0.016, stationary bootstrap p 0.030, per-fold
-paired t p 0.048, all three with P below B1. P beats B1 in 3 of 16 folds.
+Pre-registered rule: FAIL on both halves. Median per-fold delta +0.063 against a baseline
+IQR of 0.486. Daily P&L difference: HAC p 0.845, stationary bootstrap p 0.858, per-fold
+paired t p 0.850. P is above B1 and wins 9 of 16 folds, and no test supports the
+difference.
 
-**L_pca robustness run** (`run_arms.py --l-column L_pca`, `out/arms_L_pca/`): P -0.2600
-against B1 +0.1592, rule FAIL, P below B1 on 2 of 3 tests (per-fold p 0.066), removing
-L_t improves P by +0.2032. This run has 27,720 usable rows against 30,960, because the
-rolling PC1 needs more history before it exists, so it is a robustness check on the
-direction of the result rather than a same-rows comparison.
+For the record, the same run with long and short positions (fix 13): B1 +0.1752,
+B2 -0.1198, B3 +0.0921, P -0.2308, O -0.1087; P below B1 on all three tests (HAC p 0.016).
+
+**L_pca robustness run** (`run_arms.py --l-column L_pca`, `out/arms_L_pca/`, long-only):
+P +0.1611 against B1 +0.1508 and B3 +0.1693, rule FAIL, no test significant (HAC p 0.902).
+Removing L_t here IMPROVES P (+0.0332), the opposite sign to the primary composite. This
+run has 27,720 usable rows against 30,960, because the rolling PC1 needs more history, so
+it is a robustness check rather than a same-rows comparison.
 
 ## Still open after the fixes
 
-- **phi and the abstained-day exposure policy remain OPEN pre-registration items.** Both
-  are swept. The exposure policy has no effect on this panel because the system never
-  abstains: A_V and A_L have no abstention rule, so at least one agent is always in state
-  ok.
-- **The U2 >= 1 abstention criterion** is pre-registered and unchanged. Fix 2 and fix 12
-  show it carries a large share of P's deficit. Changing it after seeing the result would
+- ~~**phi and the abstained-day exposure policy remain OPEN pre-registration items.**~~
+  [CORRECTED 29 November 2026] They were fixed before any run, on 18 October, in the
+  vault's PoC Build Plan section 3 and note 07 Part 4: phi = 0.05 primary, abstained days
+  held at the existing position. PoC Specification Part 10 said otherwise and has been
+  corrected. This run used phi = 0.05, so the pilot ran at the pre-registered value.
+  Both stay swept as robustness. The exposure policy had no effect on this panel because
+  the system never abstained; A_V and A_L gain abstention rules in pre-registration v2
+  (note 07 Part 4A, A5), after which it will.
+- **The U2 >= 1 abstention criterion** is pre-registered and unchanged. Under long-short,
+  fixes 2 and 12 showed it carried a large share of P's deficit: A_T stays the most
+  accurate agent on the rows where it abstains. Changing it after seeing the result would
   be a post-hoc change and would have to be reported as one.
 - **LOSS_SCALE (0.02) has not been swept.** It sets the target scale in the FFORMA loss.
 - **The parameter sweeps run on the last 8 folds only**, seed 0, for run time.
 - **A_F is not built**, so the A_F on/off ablation is reported as absent rather than run.
 - **15 dev counters only.** None of this has been run on the full universe.
+
+### From the second review (24 November 2026), not yet acted on
+
+Design questions, for the pre-registration addendum rather than for quiet fixing:
+
+- **The FFORMA objective is linear in the weights**, so its optimum is a corner held back
+  only by phi and L2. P puts more than 0.8 on one agent on 52% of rows, and as a combined
+  forecast its squared error is worse than B1's (0.640 against 0.550; long-short run,
+  seed 0). Under long-short the phi and L2 sweeps improved toward equal weighting; under
+  long-only they now favour low phi and L2 of 1e-4 to 3e-4. The sweeps are therefore
+  sensitive to the position rule, which is itself a finding.
+- **L_t is z-scored within each counter's own history**, so it measures "less liquid than
+  usual for this counter" and largely not thin against liquid counters: HUNT (traded on
+  61% of days) and SFIN (99%) both average -0.21, and across counters the correlation
+  between trading frequency and mean L_t is -0.37. The orchestrator is fitted pooled, so
+  this bears directly on what conditioning on L_t can mean.
+- **The state inputs are not standardised before the L2 penalty.** Training-window
+  standard deviations are 1.05 (L), 0.24 (V) and 0.14 (P). Standardising barely moved P in
+  a long-short probe (-0.231 to -0.209) but moved O from -0.109 to +0.109, so the oracle
+  gap is partly an artefact of the penalty.
+
+Defects, to fix with tests:
+
+- `build_state` binds `aligned["ret_adj"]` to `r`, the collinearity check's leftover
+  correlation, not a return. On a counter too short for that check it raises
+  UnboundLocalError (VONE truncated to 60 rows does), and `run_agents.py` only catches
+  FileNotFoundError, so one such counter stops a `--all` run. Nothing reads `ret_adj`.
+- A_V's signal at t uses the variance forecast for t rather than t+1, so it ignores the
+  return realised at t.
+- A5 prints PASS unconditionally; `arms.py` cites `tests/test_arms.py`, which does not
+  exist (the check is `test_every_arm_consumes_the_same_signals` in test_orchestrator.py).
+- The seed-dispersion line calls a worst spread of 0.0024 "not a result" when the arm
+  differences are an order of magnitude larger.
+- `arm_returns` had no test before fix 14; `daily_difference` and the HAC test still have
+  none.
+- On thin counters the last training row per ticker can carry an outcome that resolves
+  inside the test window (at most one row per ticker per fold; no purge gap).
+- The L_t comment in `config.py` still describes the PCA recipe.

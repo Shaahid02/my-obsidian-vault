@@ -1,11 +1,13 @@
 ---
 status: current
-revised: 2026-10-22
+revised: 2026-11-29
 written_against: 59 reviews
 tags:
   - working-doc
   - supervisor-facing
 ---
+*29 November 2026: wording only. One unscoped absolute in the Pavithya et al. bullet rescoped to the paper. No claim changed. This is the statement note 07 is written against; [[Research Gap]] is the working record behind it.*
+
 ## Main gap, the orchestration problem
 
 Four agents, $A_T$ technical, $A_F$ fundamental, $A_V$ volatility, $A_L$ liquidity. Each produces a signal, and something has to turn several signals into one decision.
@@ -19,7 +21,7 @@ This matters because an agent's reliability is not constant. It depends on what 
 - **FinAgent's auxiliary strategies on ETHUSD** returned 16% against buy-and-hold's 29%, tuned to US large-cap dynamics that then changed, with nothing in the design able to notice.
 - **AlphaAgents deleted an entire agent by hand** because its input channel was too thin across fifteen US megacaps. A human noticed and intervened; the system had no way to. Their thin channel was news, mine is filings, and the structure of the failure is the same.
 - **Jung and Lee** measure a 10.36-point total-return degradation from a text agent the architecture cannot notice.
-- **Pavithya et al. (2021), on the CSE itself.** Two heterogeneous models, one shared decision, combination fixed once at three to one in favour of the text model because that model scored higher in individual testing on a different and easier task. The normalisation also makes realised influence depend on how many articles appeared that day, which is an availability-weighted scheme nobody designed and nobody analysed. Cited as a fixed-influence failure case, not as a component to rebuild.
+- **Pavithya et al. (2021), on the CSE itself.** Two heterogeneous models, one shared decision, combination fixed once at three to one in favour of the text model because that model scored higher in individual testing on a different and easier task. The normalisation also makes realised influence depend on how many articles appeared that day, which is an availability-weighted scheme the paper does not set out to design and does not analyse. Cited as a fixed-influence failure case, not as a component to rebuild.
 - **[[PIXIU, A Comprehensive Benchmark, Instruction Dataset and Large Language Model for Finance|PIXIU]]** documents the complementary failure, where the agents cannot fail independently in the first place. FinMA-7B-trade scores 0.03 F1 on FPB against 0.94 for its NLP-tuned sibling, 0.16 against 0.85 on FiQA-SA, and MCC 0.03 on ACL18, the task it was specialised for. My reading is that this is the documented case for keeping the four agents architecturally separate, scoped to one backbone, one instruction set and one benchmark suite rather than carried as a general result about shared backbones.
 
 Pavithya et al. also settles a design question: an agent's weight cannot be set from its own in-domain score. It has to come from measured marginal contribution to the joint decision, by ablation on held-out windows.

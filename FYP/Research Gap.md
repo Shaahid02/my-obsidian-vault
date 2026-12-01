@@ -1,10 +1,13 @@
 ---
-status: current
+status: working-record
 revised: 2026-10-22
 written_against: 59 reviews
 tags:
   - working-doc
 ---
+> [!note] Working record, 29 November 2026
+> This note is the working record of how the gap was narrowed, kept for its reasoning and its dated corrections. The statement that note 07 and the proposal are written against is [[Research Gap (Final Statement)]]. Following the 29 November decision (closure note D6), neither is to be revised against further literature before implementation; changes now come from what the build finds. The only edit made today is the wording fix to one unscoped absolute in the Pavithya et al. bullet below.
+
 *Revised 22 October 2026 against the updated Consolidated Research Matrix, the revised Literature Survey Matrix and the v6 gap matrix. The previous revision was 18 October 2026, itself a correction pass over the 12 October revision written against all 59 literature reviews, which superseded the 27 September version written against 53. Sentiment is out of scope (supervisor, 20 September 2026, Final), see `Scope sentiment analysis dropped.md`. Claims narrowed in earlier revisions are still marked **[narrowed]**. Claims changed on 12 October are marked **[new]**, on 18 October **[corrected 18 October 2026]**, and in this revision **[new 22 Oct]** or **[corrected 22 Oct]**.*
 
 ---
@@ -57,7 +60,7 @@ Three unrelated designs arriving at the same non-mechanism is evidence about the
 - **FinAgent's auxiliary strategies on ETHUSD** returned 16% against buy-and-hold's 29%. Actively worse than doing nothing. They were tuned to US large-cap dynamics, the dynamics changed, and nothing in the design could notice.
 - **AlphaAgents deleted an entire agent by hand** because its input channel was too thin across fifteen US megacaps. A human noticed and intervened. The system had no way to. Their thin channel was news, ours is filings. The structure of the failure is the same, and it is why the abstention channel is in the design rather than bolted on later.
 - **Jung and Lee** measure a 10.36-point total-return degradation from a text agent the architecture cannot notice.
-- **[new] Pavithya et al. (2021) on the CSE itself.** Two heterogeneous models, one shared decision, and a combination rule fixed once at three to one in favour of the text model because that model scored higher *in individual testing on a different and easier task*. The contrast is cleaner here than against any of the LLM systems, because this paper actually has an explicit weight vector to point at. Worse, the normalisation makes the realised influence depend on how many articles happened to appear that day, which is an availability-weighted scheme nobody designed and nobody analysed. Per the scope rules this is cited as a fixed-influence failure case, not as a component to rebuild.
+- **[new] Pavithya et al. (2021) on the CSE itself.** Two heterogeneous models, one shared decision, and a combination rule fixed once at three to one in favour of the text model because that model scored higher *in individual testing on a different and easier task*. The contrast is cleaner here than against any of the LLM systems, because this paper actually has an explicit weight vector to point at. Worse, the normalisation makes the realised influence depend on how many articles happened to appear that day, which is an availability-weighted scheme the paper does not set out to design and does not analyse. Per the scope rules this is cited as a fixed-influence failure case, not as a component to rebuild.
 
 That fourth case also settles a design question. **An agent's weight cannot be set from its own in-domain score.** It has to come from measured marginal contribution to the joint decision, by ablation on held-out windows. Pavithya et al. is the proof of what happens otherwise.
 

@@ -1,7 +1,7 @@
 ---
 date: 2026-10-20
 type: dataset-profile
-project: FYP — Multi-Agent Financial Decision Systems for the CSE
+project: FYP, Multi-Agent Financial Decision Systems for the CSE
 source: extracted/daily_share_prices (official CSE Data Library items 30-33 + 2026)
 window: 2012-01-01 to 2026-06-30
 tags: [fyp, dataset, liquidity, edge, data-quality]

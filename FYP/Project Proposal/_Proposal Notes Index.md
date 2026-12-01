@@ -231,7 +231,7 @@ Five items surfaced while working through the notes, each one making some note s
 | **B2** | **Adjusted panel built 23 October**, carrying `adj_close` and `tr_close`, with 31 register corrections each confirmed against both price and issued quantity | **Cleared** in notes 10 (DR2), 12 and 13. Still to land in 17 critical path and 18 data risks when those are written |
 | **B3** | **Universe counts changed** to 355 core and 233 candidates after DOCK was dropped | **Cleared** in notes 07 and 12 |
 | **B4** | **No documented date is an ex-date.** Recovered from measured price drops, with 259 events marked approximate in `ex_date_basis` | **Cleared** as new requirement **DR10** in note 10, and in note 13's threats. Still to land in 18 as the residual risk that replaces B2 |
-| **B5** | **`adj_close` or `tr_close` is open** (repository T3.5) | **Cleared 29 October in note 14.** `tr_close` is primary, because the evaluation benchmark is ASTRI and a total-return series against a total-return index is the like-for-like comparison. `adj_close` is the price-only robustness check |
+| **B5** | **`adj_close` or `tr_close` is open** (repository T3.5) | `[SUPERSEDED 29 NOVEMBER 2026]` **Decided 6 November in DC-41: `adj_close` against the ASPI is primary, `tr_close` against ASTRI is the robustness check.** Earlier clearance, kept as record: **Cleared 29 October in note 14.** `tr_close` is primary, because the evaluation benchmark is ASTRI and a total-return series against a total-return index is the like-for-like comparison. `adj_close` is the price-only robustness check |
 
 ### What the corpus probe did and did not establish
 

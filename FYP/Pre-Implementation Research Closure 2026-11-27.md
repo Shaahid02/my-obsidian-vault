@@ -219,6 +219,8 @@ PoC-B, the four-ETF reproduction that would turn Sub-gap 2 from a hypothesis int
 
 ### D8. Return basis: DC-41 supersedes five vault notes
 
+> `[DECIDED 29 NOVEMBER 2026]` Done as proposed. Six lines in notes 11, 12 (the benchmark callout and open question 3), 14, 17 and `_Proposal Notes Index` (B5) are marked `[SUPERSEDED 29 NOVEMBER 2026]` with DC-41's decision and reasons. The earlier reasoning is kept as record, not deleted.
+
 DC-41 (6 November) makes price-only `adj_close` against the ASPI primary, with `tr_close` against ASTRI as robustness. The PoC follows it. Notes 11, 12 (line 152), 14 and 17 and `_Proposal Notes Index` (line 234) still say `tr_close` against ASTRI. **Proposed:** record DC-41 in those notes, keeping their reasoning as superseded text.
 
 ### D9. $L_t$ measures "less liquid than usual for this counter", not "thin"
@@ -274,11 +276,11 @@ Whichever is chosen goes into v2. It changes what SQ1 can claim more than any ot
 | $L_t$ recipe | Note 07, Research Gap (Final Statement), Matrices Status: PC1 incl. high-low range | PoC fix 1: equal-weight z-mean, no range | Ratify as a declared deviation, see D4 |
 | What $L_t$ measures | Research Gap (Final Statement), SQ1: thinness | PoC: within-counter deviation | See D9 |
 | EDGE | Research Gap (Final Statement), C4, PoC Spec Part 1: last resort, screening rule | DC-38: main spread run; PoC config: candidate $L_t$ input | See D4 |
-| Return basis | Notes 11, 12, 14, 17, Index: `tr_close` vs ASTRI | DC-41: `adj_close` vs ASPI | DC-41 (later, user decision) |
+| Return basis | Notes 11, 12, 14, 17, Index: `tr_close` vs ASTRI | DC-41: `adj_close` vs ASPI | DC-41 (later, user decision). **Recorded in all five notes, 29 November** |
 | Conformal depth constraint | Note 07 Part 4 table: "no longer constrained" | Same note's thin-strata section; PoC Spec Part 10: depth threshold | Depth threshold, as the PoC implements it |
 | Trade-count equalisation | Note 14: equalised before comparison | PoC: not equalised | Implement, see D3 |
 | Data-build decisions 1, 4 and 8 | PoC Data Build §8: open or unmarked | DC-37, DC-38; PoC fixes 6 and 11 (traded-day returns) | Mark decided |
-| FIXES.md | `Claude outputs/FIXES.md` (23 November, to fix 13) | Repository FIXES.md (to fix 14 and the second review) | Repository wins. Replace or delete the vault copy |
+| FIXES.md | `Claude outputs/FIXES.md` (23 November, to fix 13) | Repository FIXES.md (to fix 14 and the second review) | Repository wins. **Replaced 29 November** |
 
 ---
 
@@ -299,9 +301,9 @@ Whichever is chosen goes into v2. It changes what SQ1 can claim more than any ot
 **Forecast combination dead zone.** The review note computes the $O(T^{-1/4})$ zone as about 0.23 at 374 days. At the 1,250-day training window it is about 0.17. With three agents equal weight is 0.33. The note's conclusion, that the comparison should move to the index track, no longer follows.
 
 **PoC README.**
-- Line 70 still lists the high-low range as an $L_t$ input.
-- Line 80 gives the $\phi$ knee as 0.02; the long-only report gives 0.050.
-- The $L_t$ comment in `config.py` still describes PC1 (also on the repository's own list).
+- ~~Line 70 still lists the high-low range as an $L_t$ input.~~ Fixed 29 November, see Section 6.
+- ~~Line 80 gives the $\phi$ knee as 0.02; the long-only report gives 0.050.~~ Fixed 29 November.
+- ~~The $L_t$ comment in `config.py` still describes PC1 (also on the repository's own list).~~ Fixed 29 November.
 
 ---
 
@@ -332,16 +334,22 @@ Whichever is chosen goes into v2. It changes what SQ1 can claim more than any ot
 
 ## 6. Housekeeping
 
-- **The 374-day figure is still in six review notes**, in their own-reading sections: Adaptive Conformal Inference (three places), Forecast combinations (four), EDGE (two), Empirical Asset Pricing, Predicting Financial Market Stress, and the CSE quantitative-and-sentiment note. The Literature Survey sheet carries 12 mirrored cells. Several are arguments rather than numbers, so this needs a revision of each note, not a find-and-replace.
-- **Em dashes:**
-  - working docs: Research Matrices Status (50), the coherence audit (51), PoC Specification (38), Research Papers Grid (24);
-  - `_Corpus Index` (37, generated, so the fix belongs in the source properties);
-  - review notes: The Evolution of RL (5), FinVision (2);
-  - one each in Dataset Profile, Data Library Profile and Data Cleaning Checklist.
-- **Absolutes:** "nobody designed and nobody analysed" in Research Gap (Final Statement) line 22 and Research Gap line 60.
-- **The coherence audit can be closed.** Its actions were done on 18 October; the only live item is the 374 cells.
-- **Two gap documents both carry `status: current`.** Note 07 is written against Research Gap (Final Statement); marking Research Gap.md as the working record would stop the two drifting.
-- **PoC Specification Part 10** still shows the universe as "fixed but contested". Dataset Reconciliation settled it on 1 November.
+**Done 29 November 2026.** Each item as listed on 27 November, then what was done.
+
+| Item | Done |
+| --- | --- |
+| The 374-day figure in six review notes | Revised in place with `[CORRECTED 29 NOVEMBER 2026]` markers, own-reading sections only; no paper claim or evidence changed. Current figures: 233 candidates, median about 3,130 traded days, p10 about 2,241, 71 of 355 core counters never reaching 1,250, index track about 3,900 days. Two readings changed with the numbers: the dead zone is about 0.17 at 1,250 days, so the case for moving the comparison to the index track no longer follows, and the adaptive conformal recipe transfers per row once a counter has 1,250 traded days |
+| The 12 mirrored cells in the Literature Survey sheet | Corrected in both `Literature Survey Matrix.xlsx` and `Consolidated Research Matrix.xlsx`, with inline markers and a dated amendment in the Read Me. No row recoloured, so the colour key stays true. Two further cells in the Consolidated workbook's Research Gap Analysis sheet (K2, M2) carried the 3,400-day span as traded days and now carry a marker too. P35's "374,000 shares" is a share count and was left alone |
+| Em dashes | Removed from all ten files listed. Clause breaks became commas, colons or brackets by context, headings take a colon, and empty table cells read "none" or "n/a". No heading that changed is the target of a link anywhere in the vault |
+| `_Corpus Index` | The 37 dashes were the generator's placeholder for an empty property, against the index's own rule that a blank cell means unfilled. Regenerated from the notes' properties with blanks; the coverage counts are unchanged. One row's link now uses the note's exact title case |
+| Absolutes in the two gap documents | "nobody designed and nobody analysed" now reads "the paper does not set out to design and does not analyse", in both. A wording fix under the language rule only; no claim changed, consistent with D6 |
+| Coherence audit | Closed, with a dated callout; the body is kept as the record of 18 October |
+| Two gap documents both `status: current` | `Research Gap.md` is now `status: working-record`, with a callout naming the Final Statement as the document note 07 is written against |
+| PoC Specification Part 10 universe row | Done earlier the same day. The $L_t$ row's "A2, ratification pending" now reads ratified, and note 07 Part 4A carried the same stale phrase, also fixed |
+| PoC README and `config.py` (from Section 4) | README: $L_t$ inputs row drops the high-low range and names the equal-weight composite; the primary-metric row says hold, not "held flat"; the $\phi$ paragraph says both values were pre-registered and gives the knee as 0.050. `config.py`: comments only (the parse tree is unchanged), for the $L_t$ recipe, the ~3,400-day span and the two OPEN markers |
+| Vault `Claude outputs/FIXES.md` (from Section 3) | Replaced with the repository version (fix 14, the second review and the 29 November correction to "Still open") |
+
+Still stale in the PoC README, deliberately: the margin-rule row describes the v1 rule the code still runs. It changes when A3 to A8 are implemented, not before.
 
 ---
 
@@ -350,7 +358,14 @@ Whichever is chosen goes into v2. It changes what SQ1 can claim more than any ot
 1. ~~D1 and D2 first.~~ Done 29 November: note 07 Part 4A. Every later decision goes into its amendments register.
 2. ~~D3 and D9 next.~~ Done 29 November: note 07 Part 4A, A4 and A6. C4 (cost inside the objective) is split out as A8 and still open.
 3. ~~D4, D5 and D10.~~ Done 29 November: note 07 Part 4A, A2, A5 and A7. A8 decided the same day: a shared fee-aware no-trade band widened by $\Lambda_t$. **Nothing is pending in note 07 Part 4A; it is ready to freeze** once the PoC implements A1 to A8, and before any confirmatory run. D8 and the Section 3 table are corrections that need no decision.
-4. ~~D6~~ closed 29 November, not pursued. ~~D7~~ decided 29 November: PoC-B runs, pre-registered in PoC Specification B.4, waiting on ETF data.
+4. ~~D6~~ closed 29 November, not pursued. ~~D7~~ decided 29 November: PoC-B runs, pre-registered in PoC Specification B.4, waiting on ETF data. ~~D8~~ done 29 November.
+
+**Status, 29 November: D1 to D10 are all decided or closed.** What remains is build work, not research decisions:
+- implement A3 to A8 and the two causality fixes, then freeze note 07 Part 4A with a date;
+- run PoC-B once its data is supplied;
+- the Section 5 data masks;
+- the Section 6 housekeeping;
+- the deferred write-up items, after implementation.
 5. The Section 5 masks and the two causality defects before the confirmatory run. Section 6 alongside the build.
 
 The agent set and the conditioning set remain provisional throughout, and the pilot does not change that.
