@@ -21,20 +21,34 @@ Start here when implementing pre-registration v2 in `fyp-poc`. This note sets ou
 
 - **Research decisions:** D1 to D10 are all decided or closed. Part 4A has no pending amendment. It is ready to freeze once the code implements A1 to A8 and before any confirmatory run.
 - **Already in the code:** A1 (long-only positions, fix 14) and A2 (equal-weight $L_t$, PC1 kept as `L_pca`, fix 1). Still to build: A3 to A8.
-- **Repository:** `main` at `9845346`, plus two uncommitted files from 29 November: comment-only changes to `poc/config.py` and stale-line fixes to `README.md`. **Commit these first**, so the build starts from a clean tree.
-- **Pilot baseline,** from `acceptance.txt` at `9845346`: long-only, 50 bps, 15 dev counters, 16 folds, five seeds.
+- **Repository:** `main` at `b451c45`, clean. That commit holds only the 29 November README fixes and comment changes to `poc/config.py`; the code is unchanged from `9845346`, so the pilot baseline below still applies.
+- **Pilot baseline,** from `acceptance.txt`, produced at `9845346` and unchanged at `b451c45`: long-only, 50 bps, 15 dev counters, 16 folds, five seeds.
   - 48,505 panel rows; 400 arm-fold-seed results.
   - $P$ mean net return per fold +0.1722; ablation deltas: $P - L$ −0.0508, $P$ − Coupling −0.0225.
   - v1 rule: median per-fold delta +0.06313 against an IQR of 0.48599; HAC $p$ 0.8448 over 1,999 days; bootstrap $p$ 0.8580; FAIL.
 - **Pilot and confirmatory split:** the 15 dev counters are the pilot. The 218 confirmatory securities are listed in Part 4A; the SHA-256 of their comma-joined symbols begins `1014c3b933f28410`. **Nothing runs on the confirmatory set until Part 4A carries a freeze date.**
 
-## Step 0. Reproduce before changing anything
+## Step 0. Set up run archiving, then reproduce
 
-Run `pytest`, then `run_agents.py` and `run_arms.py` on the dev universe, with `FYP_DATASET` pointing at the dataset. `acceptance.txt` should match the figures above, within the seed dispersion the file itself reports. If it doesn't, stop and find out why before writing any code: every later before-and-after comparison depends on this baseline.
+**First, make every run leave a record.** At present `acceptance.txt` and `out/` are overwritten by each run, so the results of one iteration are lost when the next one runs. Before the baseline run, add to `run_arms.py`:
+
+- **A run archive.** At the end of a full or `--quick` run, copy `acceptance.txt`, the arm tables and the cost and parameter sweeps into `runs/<YYYY-MM-DD>_<short commit>_<step label>/`, together with a `run.json` that holds the exact command, the arguments, the universe, the seeds, the cost level, the dataset path and the commit hash. The step label comes from a new `--label` argument (for example `s0-baseline`, `s1-causality`, `s3-a7`).
+- **A run log,** `runs/RUNLOG.md`, with one row appended per archived run:
+
+  | Date | Commit | Label | Universe | Seeds | Cost (bps) | $P$ net | $B_1$ net | $\bar d$ (% a year) | HAC $p$ | Coverage | Turnover | What changed |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+  Until step 8 builds the v2 rule, the $\bar d$ column is left blank and the v1 figures go in the other columns. Once v2 exists it is filled on every run.
+- **A clean-tree guard.** If the working tree has uncommitted changes, the run still goes ahead but is not archived, and it prints a warning saying why. A run counts only if the commit that produced it can be checked out again.
+- **Decide whether `runs/` is tracked in git.** The text files are small and worth tracking. If any output is large, track `run.json`, `acceptance.txt` and `RUNLOG.md` only.
+
+Commit this as its own change, with a short `FIXES.md` entry saying it adds archiving and changes no result.
+
+**Then reproduce.** Run `pytest`, then `run_agents.py` and `run_arms.py --label s0-baseline` on the dev universe, with `FYP_DATASET` pointing at the dataset. `acceptance.txt` should match the figures above, within the seed dispersion the file itself reports. If it doesn't, stop and find out why before writing any code: every later before-and-after comparison depends on this baseline. The archived `s0-baseline` run is the first row of `RUNLOG.md`.
 
 ## Build order
 
-Each step ends with tests passing, a rerun of the pilot (`--quick` is enough between steps, full at the end of each amendment), a `FIXES.md` entry with the pilot's before-and-after, and a commit. The order follows the dependencies: each step needs what comes before it.
+Each step ends with tests passing, a commit, then an archived rerun of the pilot from that commit (`--quick` is enough between steps, a full run at the end of each amendment, each with its own `--label`), and a `FIXES.md` entry giving the pilot's before-and-after and naming the archived run it comes from. The order follows the dependencies: each step needs what comes before it.
 
 | Step | What | Where it is defined | Where it lands in the code | Why at this point |
 |---|---|---|---|---|
@@ -56,6 +70,13 @@ Each step ends with tests passing, a rerun of the pilot (`--quick` is enough bet
 - **Every change that moves a number gets a `FIXES.md` entry** with the pilot's before-and-after, in the existing numbered style.
 - **Standing project rules apply to code comments and docs as well:** sentiment is out of scope; the agent set and the conditioning set are provisional, so the code should keep both configurable rather than fixed; no absolutes; no em dashes.
 
+## Documentation, and where it goes
+
+- **`runs/` and `RUNLOG.md`** hold what each iteration produced. They are the raw record, and the iteration table in the report's implementation chapter is drawn from `RUNLOG.md`.
+- **`FIXES.md`** holds why each change was made and what it did to the pilot, pointing to the archived run.
+- **Note 07 Part 4A** changes only if the specification changes, as a new amendment.
+- **No vault iteration log during the build,** since it would repeat `FIXES.md`. When the build is done, one summary note in the vault draws on `RUNLOG.md` and `FIXES.md`.
+
 ## Before the confirmatory run, outside A3 to A8
 
 These come after the build and before Part 4A is frozen. Details are in the closure note §5.
@@ -72,7 +93,7 @@ These come after the build and before Part 4A is frozen. Details are in the clos
 
 ## Done when
 
-- [ ] Steps 1 to 9 committed, each with a `FIXES.md` entry and passing tests.
+- [ ] Steps 1 to 9 committed, each with a `FIXES.md` entry, passing tests and at least one archived full run in `runs/RUNLOG.md`.
 - [ ] The full pilot run reports $P_{v1}$ and $P_{v2}$, both decision rules, banded and unbanded arms, and the fitted $(h_0, \kappa)$ per fold.
 - [ ] The README's margin-rule row and run instructions describe v2.
 - [ ] Note 07 Part 4A records, under each amendment, that it is implemented and in which commit.
