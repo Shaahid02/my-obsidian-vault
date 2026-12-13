@@ -1,8 +1,73 @@
-**1. Criterion-by-criterion marking**
+---
+date: 2026-12-13
+type: assessment-feedback
+project: FYP, Adaptive Multi-Agent Orchestration for the Colombo Stock Exchange
+module: 6SENG010C Software Engineering Final Project
+assessment: Project Proposal
+submitted: 2026-11-05
+final_mark: 83
+module_contribution: 12/15
+tags: [fyp, project-proposal, evaluation, feedback, rubric]
+---
 
-|   |   |   |   |
-|---|---|---|---|
+# Project Proposal, Examiner Evaluation
+
+**Submitted:** 5 November 2026 · **Evaluation recorded:** 13 December 2026
+
+*Related: [[02-11-2026]] pre-submission review · [[Viva Question Bank]]*
+
+---
+
+## Result
+
+| | |
+|---|--:|
+| **Final mark awarded** | **83/100** |
+| **Contribution to module** | **12/15** |
+| Band | Outstanding |
+| Evaluation sheet total | 82.40/100 |
+
+The evaluation sheet computes a weighted total of 82.40. The mark awarded was **83**. The two differ slightly, so where this note reports 82.40 it is reproducing the evaluation's own arithmetic, not the final result.
+
+### How it moved
+
+| Review | Mark | Band |
+|---|--:|---|
+| [[24-10-2026]] formative | 60.95 | Good |
+| [[02-11-2026]] formative | 74.35 | Excellent |
+| **Submitted, examined** | **83** | **Outstanding** |
+
+A rise of 22 marks from the first formative assessment to the examined result, and 8.65 from the final pre-submission review.
+
+### Where the marks came from
+
+Eight of nine criteria scored 81 or above and were classified Outstanding. **Academic Practice and Referencing at 68 was the single outlier**, and the only criterion classified below Outstanding. It was flagged as the weakest area in both formative reviews and fell from 50 to 48 between them, so it is the one criterion that never recovered before submission.
+
+> Had Academic Practice reached the level of the other eight, roughly 83, the weighted total would have risen by about 0.75. The 5% weighting limited the damage.
+
+### What the examiner said holds it below 90
+
+Six technical concerns, set out in section 4, none of which are about the quality of the Software Engineering work:
+
+1. Whether the four proposed agents are genuinely comparable heterogeneous predictors
+2. Weighted individual-agent loss is not equivalent to combined forecast loss
+3. Liquidity is not established as a proxy for agent reliability
+4. Whether the financial evaluation is executable at the assumed timing
+5. Moving weights does not by itself establish useful orchestration
+6. The fundamental agent may undermine point-in-time correctness through LLM knowledge contamination
+
+### Note on the implementation findings
+
+Section 3 assesses `fyp_code.zip`, whose records are dated 22 to 24 November 2026, after the 5 November submission. The examiner states these findings are provided **for subsequent supervision rather than retrospective adjustment of the PP mark**. The headline there is that the primary research success criterion was **not met**: the observed median improvement of 0.06313 falls well short of the pre-registered margin of 0.48599, with p-values around 0.85 across three tests.
+
+> The examiner treats this as an acceptable research outcome, not a failure, and commends the explicit separation of successful mechanism implementation from unsuccessful research hypotheses.
+
+---
+
+## 1. Criterion-by-criterion marking
+
 |**Assessment criterion**|**Weight**|**Mark /100**|**Weighted mark**|
+|---|---|---|---|
 |1. Problem or Opportunity and Project Goal|10%|85|8.50|
 |2. Background and Evidence|10%|85|8.50|
 |3. Initial Requirements and Indicative Solution|20%|83|16.60|
@@ -20,23 +85,23 @@ The marks have been awarded using the descriptors and weightings of the Software
 
 SE PP Rubrics .pdf
 
-**2. Detailed evaluation against each assessment criterion**
+## 2. Detailed evaluation against each assessment criterion
 
-**Criterion 1 – Problem or Opportunity and Project Goal: 85/100**
+### Criterion 1: Problem or Opportunity and Project Goal
 
-**Classification: Outstanding**
+| Mark | Classification |
+|--:|---|
+| **85/100** | Outstanding |
 
-**What has been done well**
-
+**Working well**
 The student identifies a technically meaningful problem concerning the combination of methodologically heterogeneous financial agents when the reliability of their evidence varies under different market conditions.
 
 Rather than simply developing a stock-price prediction model or an automated trading application, the student proposes investigating how the influence of individual agents should change according to measurable market conditions.
 
 Four distinct agents are proposed.
 
-|   |   |
-|---|---|
 |**Agent**|**Intended contribution**|
+|---|---|
 |Technical agent|Price-derived directional information|
 |Fundamental agent|Information retrieved from company filings|
 |Volatility agent|Volatility and risk-related information|
@@ -52,8 +117,7 @@ The six objectives are appropriately mapped to these questions.
 
 W1986734_20223216.pdf
 
-**What needs improvement**
-
+**Needs improvement**
 The principal conceptual issue is the distinction between **agent reliability, predictive accuracy, financial usefulness and decision influence**.
 
 These are not interchangeable.
@@ -78,19 +142,19 @@ That is the central research premise and requires stronger evidence.
 
 **Why 85 rather than 90 or above:** The problem is exceptionally well focused, but the relationship between heterogeneous evidence, agent reliability and the shared financial decision requires greater precision.
 
-**Criterion 2 – Background and Evidence: 85/100**
+### Criterion 2: Background and Evidence
 
-**Classification: Outstanding**
+| Mark | Classification |
+|--:|---|
+| **85/100** | Outstanding |
 
-**What has been done well**
-
+**Working well**
 The student reports reviewing 59 research papers and critically investigating existing approaches across financial multi-agent systems, forecast combination, market-state conditioning and financial evaluation.
 
 The proposal is particularly strong in recognising that the individual ingredients of the intended solution are not independently novel.
 
-|   |   |   |
-|---|---|---|
 |**Existing approach**|**Relevant capability**|**Limitation identified by the student**|
+|---|---|---|
 |Prompt-combined financial agents|Heterogeneous analytical roles|No explicit agent-weight vector|
 |HedgeAgents|Explicit weight optimisation|Weights concern assets rather than analytical agents|
 |MacroHFT|Market-state-conditioned behaviour|Homogeneous model architecture|
@@ -107,8 +171,7 @@ W1986734_20223216.pdf
 
 Another significant strength is the original investigation of CSE data, including corporate actions, trading inactivity, volatility persistence and dataset coverage.
 
-**What needs improvement**
-
+**Needs improvement**
 The proposed novelty requires stronger investigation against established research involving:
 
 - Dynamic forecast combination.
@@ -132,33 +195,22 @@ Furthermore, the complete 59-paper literature matrix, individual paper notes and
 
 **Why 85 rather than 90:** The literature investigation demonstrates substantial critical synthesis, but the closest methodological overlap with established dynamic forecast-combination techniques remains insufficiently resolved.
 
-**Criterion 3 – Initial Requirements and Indicative Solution: 83/100**
+### Criterion 3: Initial Requirements and Indicative Solution
 
-**Classification: Outstanding**
+| Mark | Classification |
+|--:|---|
+| **83/100** | Outstanding |
 
-**What has been done well**
-
+**Working well**
 The student reports 43 requirements and constraints.
 
-Functional requirements
-
-**11**
-
-Non-functional requirements
-
-**7**
-
-Data requirements
-
-**10**
-
-Model and AI requirements
-
-**7**
-
-Boundary constraints
-
-**8**
+| Measure | Value |
+|---|--:|
+| Functional requirements | **11** |
+| Non-functional requirements | **7** |
+| Data requirements | **10** |
+| Model and AI requirements | **7** |
+| Boundary constraints | **8** |
 
 **Total**
 
@@ -178,8 +230,7 @@ The separation of data access, agent logic, market-state calculation and orchest
 
 The proposed use of a low-capacity weighting mechanism rather than an unnecessarily complex neural network demonstrates good engineering judgement.
 
-**What needs improvement**
-
+**Needs improvement**
 **A. The central orchestration mechanism is insufficiently formalised**
 
 The proposal defines the weighting function as:
@@ -188,9 +239,8 @@ The proposal defines the weighting function as:
 
 Where:
 
-|   |   |
-|---|---|
 |**Variable**|**Meaning**|
+|---|---|
 |\(L_t\)|Liquidity|
 |\(V_t\)|Volatility|
 |\(P_t\)|Volatility persistence|
@@ -229,9 +279,8 @@ However, if an agent explicitly abstains because its evidence is unreliable, ret
 
 The solution should distinguish:
 
-|   |   |
-|---|---|
 |**Agent state**|**Required behaviour**|
+|---|---|
 |Valid evidence and confident signal|Normal weighting|
 |Valid evidence but uncertain signal|Reduced or calibrated influence|
 |Explicit abstention|Defined neutral contribution or exclusion|
@@ -254,24 +303,24 @@ Open-source availability alone does not establish the suitability of a vector da
 
 **Why 83 rather than 90:** The architecture and traceability are strong, but the central orchestration mechanism and common agent semantics require substantially more technical justification.
 
-**Criterion 4 – Methodology and Development Approach: 84/100**
+### Criterion 4: Methodology and Development Approach
 
-**Classification: Outstanding**
+| Mark | Classification |
+|--:|---|
+| **84/100** | Outstanding |
 
-**What has been done well**
-
+**Working well**
 The student proposes Design Science Research supported by evolutionary prototyping and stage-gated development.
 
 The experimental methodology is particularly strong in attempting to isolate the contribution of the weighting function.
 
-|   |   |
-|---|---|
 |**Experimental arm**|**Intended purpose**|
-|B1 – Equal weighting|Establish whether adaptive weighting is needed at all|
-|B2 – Static learned weighting|Determine whether differentiation alone adds value|
-|B3 – Performance-reactive weighting|Determine whether recent agent performance is sufficient|
-|P – Proposed mechanism|Evaluate market-state-conditioned weighting|
-|O – Oracle|Provide a hindsight diagnostic|
+|---|---|
+|B1, Equal weighting|Establish whether adaptive weighting is needed at all|
+|B2, Static learned weighting|Determine whether differentiation alone adds value|
+|B3, Performance-reactive weighting|Determine whether recent agent performance is sufficient|
+|P, Proposed mechanism|Evaluate market-state-conditioned weighting|
+|O, Oracle|Provide a hindsight diagnostic|
 
 The student intends to run all arms over identical cached agent outputs, preventing differences in underlying agent predictions from contaminating the comparison.
 
@@ -291,8 +340,7 @@ This is a meaningful application of the rubric's AI-verification requirement.
 
 W1986734_20223216.pdf
 
-**What needs improvement**
-
+**Needs improvement**
 **A. Point-in-time correctness requires more than filtering by date**
 
 The proposed as-of cursor is an excellent architectural safeguard.
@@ -335,9 +383,8 @@ However, the variability of baseline returns is not necessarily an appropriate m
 
 Consider two hypothetical experiments.
 
-|   |   |   |
-|---|---|---|
 |**Measurement**|**Experiment A**|**Experiment B**|
+|---|---|---|
 |Median improvement|2%|2%|
 |Baseline IQR|1%|15%|
 |Proposed margin satisfied|Yes|No|
@@ -405,12 +452,13 @@ The methodology should specify:
 
 **Why 84 rather than 90:** The experimental organisation and AI-verification practices are outstanding. However, several unresolved methodological assumptions directly affect the validity of the financial evaluation and interpretation of the proposed contribution.
 
-**Criterion 5 – Project Plan Feasibility and Risk: 81/100**
+### Criterion 5: Project Plan Feasibility and Risk
 
-**Classification: Outstanding**
+| Mark | Classification |
+|--:|---|
+| **81/100** | Outstanding |
 
-**What has been done well**
-
+**Working well**
 The student provides five development stages with clear dependencies, milestones, deliverables and contingency arrangements.
 
 The proposal establishes the point-in-time access layer as an essential dependency that must be completed before the agents.
@@ -449,8 +497,7 @@ The contingency plan appropriately recognises that negative research results rem
 
 W1986734_20223216.pdf
 
-**What needs improvement**
-
+**Needs improvement**
 The computational and integration feasibility of the fundamental agent is not convincingly established.
 
 The proposal identifies a corpus of 22,893 company filings but explicitly states that its suitability for answering the intended financial questions has not yet been validated.
@@ -469,19 +516,19 @@ The proposal also classifies equal weighting outperforming the proposed mechanis
 
 **Why 81 rather than 90:** The plan is thoughtful, adaptable and resource-aware, but the fundamental-agent feasibility and several experimental dependencies need greater assurance.
 
-**Criterion 6 – Responsible Project Considerations: 81/100**
+### Criterion 6: Responsible Project Considerations
 
-**Classification: Outstanding**
+| Mark | Classification |
+|--:|---|
+| **81/100** | Outstanding |
 
-**What has been done well**
-
+**Working well**
 The student demonstrates appropriate awareness of the ethical, legal, financial and professional risks of the proposed research.
 
 Responsible considerations have influenced actual design decisions.
 
-|   |   |
-|---|---|
 |**Consideration**|**Engineering or research response**|
+|---|---|
 |Financial misinformation|Research prototype rather than investment advice|
 |False confidence|Confidence assessment and abstention|
 |Dataset licensing|Purchase official CSE data and restrict redistribution|
@@ -501,8 +548,7 @@ The form is signed on **5 November 2026** and records Class 1 sign-off.
 
 CSE_UG_Ethics_Declaration_W1986734_20223216.pdf
 
-**What needs improvement**
-
+**Needs improvement**
 The responsible-practice analysis should more critically examine the potential consequences of releasing financial prediction outputs.
 
 A disclaimer is useful, but it does not necessarily prevent readers from interpreting simulated financial performance as evidence of an actionable investment strategy.
@@ -523,12 +569,13 @@ The absence of a graphical interface does not entirely remove accessibility cons
 
 The mandatory ethics-submission condition remains separate from the academic mark awarded under this criterion.
 
-**Criterion 7 – Appropriateness of Scope: 85/100**
+### Criterion 7: Appropriateness of Scope
 
-**Classification: Outstanding**
+| Mark | Classification |
+|--:|---|
+| **85/100** | Outstanding |
 
-**What has been done well**
-
+**Working well**
 The project provides substantial technical and analytical complexity appropriate for a 40-credit Level 6 Software Engineering project.
 
 Its proposed contribution extends beyond stock-price prediction.
@@ -537,9 +584,8 @@ It involves financial-data integration, point-in-time data access, heterogeneous
 
 The student also identifies meaningful exclusions.
 
-|   |   |
-|---|---|
 |**Essential scope**|**Excluded or conditional**|
+|---|---|
 |Four heterogeneous agents|Fifth agent|
 |Market-state estimation|Sentiment analysis|
 |Point-in-time data layer|Live trading|
@@ -552,8 +598,7 @@ The decision not to introduce unnecessary application features demonstrates good
 
 The project remains academically meaningful if the proposed operator fails to outperform simpler weighting methods.
 
-**What needs improvement**
-
+**Needs improvement**
 The distinction between a multi-agent system and a heterogeneous forecast ensemble needs stronger justification.
 
 If the four agents are independently executed analytical components whose outputs are combined through a weighting function, the resulting system may be more accurately characterised as a state-conditioned heterogeneous ensemble.
@@ -568,12 +613,13 @@ The minimum viable research scope should establish what remains of the contribut
 
 **Why 85 rather than 90:** The project has substantial meaningful engineering depth and deliberate boundaries, but the conceptual role and feasibility of the heterogeneous agents require further refinement.
 
-**Criterion 8 – Academic Practice and Referencing: 68/100**
+### Criterion 8: Academic Practice and Referencing
 
-**Classification: Good**
+| Mark | Classification |
+|--:|---|
+| **68/100** | Good |
 
-**What has been done well**
-
+**Working well**
 The student demonstrates particularly strong awareness of academic evidence traceability.
 
 The proposal distinguishes:
@@ -590,15 +636,13 @@ The presentation also includes a Harvard-style reference list containing 12 sour
 
 W1986734_20223216.pdf
 
-**What needs improvement**
-
+**Needs improvement**
 Despite the strong reported literature-management process, the submitted presentation itself contains significant referencing weaknesses.
 
 Several important claims lack sufficiently precise point-of-use citations.
 
-|   |   |
-|---|---|
 |**Claim or technique**|**Referencing concern**|
+|---|---|
 |Fixed-prompt performance reduction of 10.36 points|Exact source and evaluation context not identified clearly alongside the claim|
 |Volume Granger-causality result of p = 0.0041|Source should be attached directly to the numerical finding|
 |Only four of 59 studies reproducible|Requires traceable assessment criteria and supporting matrix|
@@ -618,12 +662,13 @@ Under this criterion, the rubric specifically requires citations wherever extern
 
 This is not an allegation of plagiarism or academic misconduct. It is an assessment of citation completeness and academic traceability.
 
-**Criterion 9 – Communication of the Proposal: 81/100**
+### Criterion 9: Communication of the Proposal
 
-**Classification: Outstanding**
+| Mark | Classification |
+|--:|---|
+| **81/100** | Outstanding |
 
-**What has been done well**
-
+**Working well**
 The presentation is professionally designed, visually consistent and organised around two complementary narratives: the research investigation and the Software Engineering contribution.
 
 Particularly effective sections include:
@@ -640,8 +685,7 @@ The student communicates scientific uncertainty and the possibility of unsuccess
 
 The backup slides provide useful support for technical questioning.
 
-**What needs improvement**
-
+**Needs improvement**
 The main presentation contains approximately 24 substantive slides before references and supporting material.
 
 Several tables and the architecture diagram contain small text, which may be difficult to interpret during a live presentation.
@@ -660,21 +704,20 @@ The live assessment should determine whether the student can independently expla
 - The limitations of the hindsight oracle.
 - The distinction between forecast accuracy and financial usefulness.
 
-**3. Technical assessment of the submitted implementation**
+## 3. Technical assessment of the submitted implementation
 
 The submitted fyp_code.zip contains 139 archive entries, including the project source code, Git metadata, automated tests, documentation and saved experimental reports.
 
 The implementation represents substantial subsequent development.
 
-However, the relevant implementation records are dated 22–24 November 2026. The original proposal explicitly states that implementation of the orchestration mechanism was deferred until after submission.
+However, the relevant implementation records are dated 22-24 November 2026. The original proposal explicitly states that implementation of the orchestration mechanism was deferred until after submission.
 
 The following findings are therefore provided for **subsequent supervision**, rather than retrospectively adjusting the PP mark.
 
-**3.1. Implementation coverage**
+### 3.1 Implementation coverage
 
-|   |   |
-|---|---|
 |**Proposed component**|**Status in supplied ZIP**|
+|---|---|
 |Point-in-time data layer|Implemented|
 |Common agent-output contract|Implemented|
 |Technical agent|Implemented|
@@ -697,41 +740,18 @@ I inspected the source code, test definitions and saved experimental records. I 
 
 The existence of 60 test functions should not be interpreted as independent confirmation that all 60 pass.
 
-**3.2. Strength of the original financial-data investigation**
+### 3.2 Strength of the original financial-data investigation
 
 The PP presentation reports substantial data-reconciliation work completed before submission.
 
-Core securities
-
-**355**
-
-233 proposed experimental candidates
-
-Company filings
-
-**22,893**
-
-Downloaded; answerability not yet validated
-
-Close-price agreement
-
-**99.93%**
-
-Reported comparison with independent archive
-
-Turnover reconciliation discrepancy
-
-**0.13%**
-
-Reported preliminary reconciliation
-
-VWAPs within range
-
-**99.82%**
-
-Approximate ex-dates
-
-**259**
+| Measure | Value | Note |
+|---|--:|---|
+| Core securities | **355** | 233 proposed experimental candidates |
+| Company filings | **22,893** | Downloaded; answerability not yet validated |
+| Close-price agreement | **99.93%** | Reported comparison with independent archive |
+| Turnover reconciliation discrepancy | **0.13%** | Reported preliminary reconciliation |
+| VWAPs within range | **99.82%** |  |
+| Approximate ex-dates | **259** |  |
 
 Source: PP slides 15, 19 and 22. These are reported original data-investigation findings, not independently reproduced measurements.
 
@@ -741,35 +761,23 @@ The student has recognised that a financial research system cannot produce credi
 
 Nevertheless, numerical agreement with another archive does not establish that every historical observation is point-in-time correct.
 
-**3.3. Subsequent orchestration evaluation**
+### 3.3 Subsequent orchestration evaluation
 
 The latest saved PoC report uses 15 development securities, 16 walk-forward folds, five seeds and three implemented agents.
 
-Development securities
-
-**15**
-
-Implemented agents
-
-**3/4**
-
-Arm–fold–seed results
-
-**400**
-
-Primary research success criterion
-
-**Not met**
-
-Source: README.md and acceptance.txt, dated 24 November 2026.
+| Measure | Value | Note |
+|---|--:|---|
+| Development securities | **15** |  |
+| Implemented agents | **3/4** |  |
+| Arm-fold-seed results | **400** |  |
+| Primary research success criterion | **Not met** | Source: README.md and acceptance.txt, dated 24 November 2026. |
 
 The latest long-only evaluation reports the following results.
 
   
 
-|   |   |   |   |   |   |
-|---|---|---|---|---|---|
 |**Experimental arm**|**Gross score**|**Cost**|**Net score**|**Directional hit rate**|**MCC**|
+|---|---|---|---|---|---|
 |Equal weight|0.7938|0.6382|0.1557|53.33%|0.0672|
 |Static learned|1.0319|0.9032|0.1287|53.09%|0.0679|
 |Inverse-MSE|0.6751|0.5065|0.1686|52.63%|0.0502|
@@ -782,9 +790,8 @@ The proposed mechanism records a higher net score than equal weighting.
 
 However, the performance improvement is not statistically supported.
 
-|   |   |
-|---|---|
 |**Statistical measurement**|**Reported result**|
+|---|---|
 |Median per-fold improvement|0.06313|
 |Equal-weight baseline IQR|0.48599|
 |HAC p-value|0.8448|
@@ -793,16 +800,10 @@ However, the performance improvement is not statistically supported.
 |Folds outperforming equal weighting|9/16|
 
 **Primary decision-margin comparison**
-
-Required margin
-
-**0.48599**
-
-Observed median improvement
-
-**0.06313**
-
-The observed improvement does not reach the student's stated minimum decision margin.
+| Measure | Value | Note |
+|---|--:|---|
+| Required margin | **0.48599** |  |
+| Observed median improvement | **0.06313** | The observed improvement does not reach the student's stated minimum decision margin. |
 
 The correct interpretation is that **the current development evaluation has not demonstrated that market-state-conditioned weighting provides a meaningful advantage over equal weighting**.
 
@@ -810,14 +811,11 @@ That does not mean the Software Engineering artefact has failed.
 
 Indeed, the student's explicit distinction between successful mechanism implementation and unsuccessful research hypotheses is academically commendable.
 
-**3.4. Significant sensitivity to the financial execution rule**
+### 3.4 Significant sensitivity to the financial execution rule
 
 The implementation documentation records a change from long-short positions to long-only positions on 24 November 2026.
 
 **Reported results before and after the execution-rule change**
-
-  
-
 ■ Long-short
 
 ■ Long-only
@@ -834,13 +832,12 @@ This is good research transparency. Nevertheless, the current development result
 
 A subsequently untouched evaluation set and frozen execution protocol are necessary before making confirmatory claims.
 
-**3.5. The proposed liquidity contribution is sensitive to its mathematical representation**
+### 3.5 The proposed liquidity contribution is sensitive to its mathematical representation
 
 The later implementation evaluates two versions of the liquidity state.
 
-|   |   |   |
-|---|---|---|
 |**Measurement**|**Primary liquidity composite**|**PCA-based composite**|
+|---|---|---|
 |Proposed net score|0.1722|0.1611|
 |Equal-weight net score|0.1557|0.1508|
 |Inverse-MSE net score|0.1686|0.1693|
@@ -857,13 +854,12 @@ Nevertheless, the result illustrates an important research concern: the contribu
 
 This requires further investigation before conclusions can be drawn about liquidity-conditioned orchestration.
 
-**3.6. Specific technical weaknesses identified in the implementation**
+### 3.6 Specific technical weaknesses identified in the implementation
 
 The later source code and the student's own correction records reveal several important issues.
 
-|   |   |
-|---|---|
 |**Issue**|**Technical implication**|
+|---|---|
 |Fundamental agent absent|Full four-agent contribution remains unevaluated|
 |Training outcomes may resolve inside the test window|Potential boundary leakage|
 |Return calculation assumes exposure at a traded closing price|Requires stronger decision-time and execution justification|
@@ -887,15 +883,14 @@ The student identifies several of these issues in FIXES.md, which is positive ev
 
 These later implementation defects have not been retrospectively treated as failures to complete the final project at PP.
 
-**4. Fundamental technical concerns preventing a mark of 90**
+## 4. Fundamental technical concerns preventing a mark of 90
 
-**Concern 1 – Are these genuinely comparable heterogeneous agents?**
+### Concern 1: Are these genuinely comparable heterogeneous agents?
 
 The four proposed components do not necessarily solve the same predictive problem.
 
-|   |   |
-|---|---|
 |Agent|Natural output|
+|---|---|
 |Technical|Price direction or expected return|
 |Fundamental|Company valuation or business outlook|
 |Volatility|Expected variability or financial risk|
@@ -909,12 +904,11 @@ The later PoC explicitly converts elevated volatility into a defensive direction
 
 A stronger proposal would distinguish agents predicting expected return from agents influencing risk constraints and execution.
 
-**Concern 2 – Weighted individual loss is not equivalent to combined forecast loss**
+### Concern 2: Weighted individual loss is not equivalent to combined forecast loss
 
 Consider two hypothetical agents predicting a target whose actual value is zero.
 
 **Illustrative forecast-combination experiment**
-
 Actual target = 0; Agent A predicts −1 and Agent B predicts +1.
 
 Weight assigned to Agent A
@@ -927,19 +921,11 @@ Equal
 
 Agent A
 
-Weighted individual loss
-
-**1.00**
-
-Combined forecast loss
-
-**0.00**
-
-Combined prediction
-
-**0.00**
-
-Hypothetical example, not the student's experimental data.
+| Measure | Value | Note |
+|---|--:|---|
+| Weighted individual loss | **1.00** |  |
+| Combined forecast loss | **0.00** |  |
+| Combined prediction | **0.00** | Hypothetical example, not the student's experimental data. |
 
 Both individual agents have a squared error of one.
 
@@ -949,7 +935,7 @@ An optimisation procedure that minimises only the weighted individual losses can
 
 This is a fundamental concern for an orchestration mechanism whose intended contribution depends on combining heterogeneous agents.
 
-**Concern 3 – Liquidity is not necessarily agent reliability**
+### Concern 3: Liquidity is not necessarily agent reliability
 
 The proposal assumes that changes in liquidity should change the influence assigned to particular agents.
 
@@ -957,9 +943,8 @@ That is plausible, but the student must demonstrate that liquidity predicts chan
 
 Three different effects need to be separated.
 
-|   |   |
-|---|---|
 |**Effect**|**Research interpretation**|
+|---|---|
 |Liquidity changes expected returns|Market forecasting effect|
 |Liquidity changes transaction costs|Execution effect|
 |Liquidity changes agent prediction quality|Agent reliability effect|
@@ -968,7 +953,7 @@ The first two do not establish the third.
 
 The core novelty depends principally on establishing the third relationship or demonstrating that integrating these effects produces a more useful shared decision.
 
-**Concern 4 – Is the financial evaluation executable?**
+### Concern 4: Is the financial evaluation executable?
 
 Illustrative timing distinction for point-in-time financial evaluation.
 
@@ -978,7 +963,7 @@ This requires an explicit execution assumption supported by the available data.
 
 The issue is especially important in a thinly traded market.
 
-**Concern 5 – Moving weights does not establish useful orchestration**
+### Concern 5: Moving weights does not establish useful orchestration
 
 The later PoC demonstrates that agent weights change in response to liquidity.
 
@@ -994,7 +979,7 @@ It does not establish that:
 
 These are distinct properties requiring independent validation.
 
-**Concern 6 – The fundamental agent may undermine point-in-time correctness**
+### Concern 6: The fundamental agent may undermine point-in-time correctness
 
 The company filings can be filtered by publication date.
 
@@ -1002,36 +987,30 @@ However, a contemporary pretrained LLM may contain information unavailable at th
 
 **Historical documents**
 
-Restricted to the simulated date
-
-**Contemporary LLM**
-
-Potential knowledge of later events
-
-**Historical financial prediction**
-
-Document-level date filtering does not necessarily eliminate knowledge-based lookahead.
+| Measure | Value | Note |
+|---|--:|---|
+| Restricted to the simulated date | **Contemporary LLM** |  |
+| Potential knowledge of later events | **Historical financial prediction** | Document-level date filtering does not necessarily eliminate knowledge-based lookahead. |
 
 This is a significant methodological dependency that should have received greater attention in the original proposal.
 
-**5. Highest-priority improvements**
+## 5. Highest-priority improvements
 
-|   |   |   |
-|---|---|---|
 |**Priority**|**Required improvement**|**Academic significance**|
-|**1 – Critical**|Define a precise common prediction target and the roles of the heterogeneous agents.|Establishes conceptual validity.|
-|**2 – Critical**|Fully specify the orchestration mechanism and optimisation objective.|Establishes the credibility of the central technical contribution.|
-|**3 – Critical**|Distinguish individual-agent loss from combined forecast and financial decision loss.|Ensures the operator optimises the intended outcome.|
-|**4 – Critical**|Establish point-in-time validity for features, outcome labels, corporate actions and LLM knowledge.|Protects experimental validity.|
-|**5 – Critical**|Specify realistic execution timing, capital allocation and return normalisation.|Protects the financial evaluation.|
-|**6 – High**|Strengthen novelty comparisons with dynamic ensembles and mixture-of-experts methods.|Establishes the precise research contribution.|
-|**7 – High**|Justify the pre-registered decision margin and statistical procedures.|Strengthens research inference.|
-|**8 – High**|Validate whether market state predicts relative agent reliability.|Directly investigates the central research premise.|
-|**9 – High**|Establish feasibility and historical validity of the fundamental agent.|Strengthens project feasibility.|
-|**10 – High**|Improve point-of-use citations and provide complete supporting literature evidence.|Strengthens academic practice.|
-|**11 – Moderate**|Strengthen API governance, software verification and reproducibility arrangements.|Improves responsible Software Engineering practice.|
+|---|---|---|
+|**1, Critical**|Define a precise common prediction target and the roles of the heterogeneous agents.|Establishes conceptual validity.|
+|**2, Critical**|Fully specify the orchestration mechanism and optimisation objective.|Establishes the credibility of the central technical contribution.|
+|**3, Critical**|Distinguish individual-agent loss from combined forecast and financial decision loss.|Ensures the operator optimises the intended outcome.|
+|**4, Critical**|Establish point-in-time validity for features, outcome labels, corporate actions and LLM knowledge.|Protects experimental validity.|
+|**5, Critical**|Specify realistic execution timing, capital allocation and return normalisation.|Protects the financial evaluation.|
+|**6, High**|Strengthen novelty comparisons with dynamic ensembles and mixture-of-experts methods.|Establishes the precise research contribution.|
+|**7, High**|Justify the pre-registered decision margin and statistical procedures.|Strengthens research inference.|
+|**8, High**|Validate whether market state predicts relative agent reliability.|Directly investigates the central research premise.|
+|**9, High**|Establish feasibility and historical validity of the fundamental agent.|Strengthens project feasibility.|
+|**10, High**|Improve point-of-use citations and provide complete supporting literature evidence.|Strengthens academic practice.|
+|**11, Moderate**|Strengthen API governance, software verification and reproducibility arrangements.|Improves responsible Software Engineering practice.|
 
-**6. Overall examiner feedback**
+## 6. Overall examiner feedback
 
 **What has been done particularly well**
 
@@ -1045,8 +1024,7 @@ The student also demonstrates particularly strong academic transparency by disti
 
 The project scope is generally disciplined and avoids unnecessary complexity through the proposed use of a low-capacity orchestration mechanism rather than an additional deep neural network.
 
-**What needs improvement**
-
+**Needs improvement**
 The principal weakness is the insufficiently precise conceptual and mathematical justification of the central orchestration mechanism.
 
 The student must establish whether the proposed agents genuinely produce comparable information, what their confidence measures represent and whether their weighted combination optimises the intended financial decision.
@@ -1061,46 +1039,19 @@ The academic referencing also needs improvement because several important numeri
 
 These are concerns about the **quality and credibility of the Project Proposal**, rather than penalties for failing to complete the final project or for obtaining an unsuccessful research result.
 
-**7. Final examiner judgement**
+## 7. Final examiner judgement
 
-**Criterion-level performance**
-
-Problem and project goal
-
-85/100
-
-Background and evidence
-
-85/100
-
-Requirements and solution
-
-83/100
-
-Methodology
-
-84/100
-
-Plan and feasibility
-
-81/100
-
-Responsible considerations
-
-81/100
-
-Appropriateness of scope
-
-85/100
-
-Academic practice
-
-68/100
-
-Communication
-
-81/100
-
-PP mark
-
-**82.4/100**
+| Criterion | Mark |
+|---|--:|
+| Problem and project goal | 85/100 |
+| Background and evidence | 85/100 |
+| Requirements and solution | 83/100 |
+| Methodology | 84/100 |
+| Plan and feasibility | 81/100 |
+| Responsible considerations | 81/100 |
+| Appropriateness of scope | 85/100 |
+| **Academic practice** | **68/100** |
+| Communication | 81/100 |
+| **PP mark (evaluation sheet)** | **82.4/100** |
+| **Mark awarded** | **83/100** |
+| **Module contribution** | **12/15** |
