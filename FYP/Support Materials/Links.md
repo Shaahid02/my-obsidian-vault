@@ -22,4 +22,6 @@ All from guhanathan.p@iit.ac.lk unless stated.
 - [Research paper analysis process](https://mail.google.com/mail/u/0/#search/guhanathan.p%40iit.ac.lk/FMfcgzQhVhkknLMjhTnTFlztmDKBbJvh)
 - [Final year project supervision guidelines and lecture notes](https://mail.google.com/mail/u/0/#search/guhanathan.p%40iit.ac.lk/FMfcgzQhVhkknLMrjsnQbPjTvkJchZMV)
 - [Handouts of the lecture series, How to Do Research](https://mail.google.com/mail/u/0/#search/handouts/FMfcgzQgMChSsqwmFMkFZFdtgbkfdqrW)
-- [Final Project 2026/27, assessment pattern and detailed Project Proposal preparation process, PP live presentation template and PP student guide](https://mail.google.com/mail/u/0/#search/submission/FMfcgzQhWTvgMVWHzcWGGSjHFLKFKkTm)
+- [6SENG010C Software Engineering Final Project – Project Proposal (PP) Guidance, Rubric and Presentation Template](https://mail.google.com/mail/u/0/#search/project+proposal/FMfcgzQhWTvhRfrfBHVJDFxFdXbxPFMT)
+- [FYP 2026/27 – Project Proposal Marking Instructions and Deadline | 26 November 2026](https://mail.google.com/mail/u/0/#search/guhanathan.p%40iit.ac.lk/FMfcgzQjgqJFnZlRHpLmmhQSTKwzRfdB)
+- [6SENG010C – Software Engineering Final Project | Interim Progress Demonstration (IPD) 2026/27](https://mail.google.com/mail/u/0/#search/guhanathan.p%40iit.ac.lk/FMfcgzQjhKZzbhlsDqgjMLLLrzwCsWXt)
