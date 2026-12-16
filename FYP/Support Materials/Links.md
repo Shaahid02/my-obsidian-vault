@@ -25,3 +25,8 @@ All from guhanathan.p@iit.ac.lk unless stated.
 - [6SENG010C Software Engineering Final Project – Project Proposal (PP) Guidance, Rubric and Presentation Template](https://mail.google.com/mail/u/0/#search/project+proposal/FMfcgzQhWTvhRfrfBHVJDFxFdXbxPFMT)
 - [FYP 2026/27 – Project Proposal Marking Instructions and Deadline | 26 November 2026](https://mail.google.com/mail/u/0/#search/guhanathan.p%40iit.ac.lk/FMfcgzQjgqJFnZlRHpLmmhQSTKwzRfdB)
 - [6SENG010C – Software Engineering Final Project | Interim Progress Demonstration (IPD) 2026/27](https://mail.google.com/mail/u/0/#search/guhanathan.p%40iit.ac.lk/FMfcgzQjhKZzbhlsDqgjMLLLrzwCsWXt)
+- [IMPORTANT – FYP GitHub Repository and Evidence of Individual Contribution](https://mail.google.com/mail/u/0/#search/guhanathan.p%40iit.ac.lk/FMfcgzQjhSwbDdcQHHrQntpsvxKnbQrT)
+- [Research Publication Opportunities – IEEE Conferences 2027](https://mail.google.com/mail/u/0/#starred/FMfcgzQjhSwbWTHvWtzmQFGnvbGtvsfj)
+
+### Mitigation
+[Mitigation Circumstance/ Self Certification - UOW Courses 2026/27](https://mail.google.com/mail/u/0/#starred/FMfcgzQhWnqqvpNXxVrMTTbHJQgsmpDr)
