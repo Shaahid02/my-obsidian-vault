@@ -58,7 +58,7 @@ Six technical concerns, set out in section 4, none of which are about the qualit
 
 ### Note on the implementation findings
 
-Section 3 assesses `fyp_code.zip`, whose records are dated 22 to 24 November 2026, after the 5 November submission. The examiner states these findings are provided **for subsequent supervision rather than retrospective adjustment of the PP mark**. The headline there is that the primary research success criterion was **not met**: the observed median improvement of 0.06313 falls well short of the pre-registered margin of 0.48599, with p-values around 0.85 across three tests.
+Section 3 assesses [[fyp_code.zip]], whose records are dated 22 to 24 November 2026, after the 5 November submission. The examiner states these findings are provided **for subsequent supervision rather than retrospective adjustment of the PP mark**. The headline there is that the primary research success criterion was **not met**: the observed median improvement of 0.06313 falls well short of the pre-registered margin of 0.48599, with p-values around 0.85 across three tests.
 
 > The examiner treats this as an acceptable research outcome, not a failure, and commends the explicit separation of successful mechanism implementation from unsuccessful research hypotheses.
 
@@ -81,10 +81,7 @@ Section 3 assesses `fyp_code.zip`, whose records are dated 22 to 24 November 202
 
 *Communication is provisionally assessed from the submitted written and visual materials. Oral delivery, time management, responses to questions and demonstrated ownership remain unassessed.
 
-The marks have been awarded using the descriptors and weightings of the Software Engineering PP rubric. The rubric assesses the quality of the proposed work rather than awarding marks merely for including particular diagrams, models or technologies.
-
-SE PP Rubrics .pdf
-
+The marks have been awarded using the descriptors and weightings of the [[6SENG010C_PP_Marking_Rubrics_2026-2027_V3.xlsx|Software Engineering PP rubric]]. The rubric assesses the quality of the proposed work rather than awarding marks merely for including particular diagrams, models or technologies.
 ## 2. Detailed evaluation against each assessment criterion
 
 ### Criterion 1: Problem or Opportunity and Project Goal
@@ -115,7 +112,7 @@ The main research question and supporting questions investigate market-state con
 
 The six objectives are appropriately mapped to these questions.
 
-W1986734_20223216.pdf
+[[W1986734_20223216.pdf]]
 
 **Needs improvement**
 The principal conceptual issue is the distinction between **agent reliability, predictive accuracy, financial usefulness and decision influence**.
@@ -167,7 +164,7 @@ For example, the absence of an explicit weighting object in prompt-based systems
 
 The student also explicitly positions the proposed approach as a generalisation of feature-conditioned forecast combination, rather than claiming that adaptive weighting is an entirely new concept.
 
-W1986734_20223216.pdf
+[[W1986734_20223216.pdf]]
 
 Another significant strength is the original investigation of CSE data, including corporate actions, trading inactivity, volatility persistence and dataset coverage.
 
@@ -338,7 +335,7 @@ Slide 20 reports that AI-assisted transcription of 1,621 literature spans was su
 
 This is a meaningful application of the rubric's AI-verification requirement.
 
-W1986734_20223216.pdf
+[[W1986734_20223216.pdf]]
 
 **Needs improvement**
 **A. Point-in-time correctness requires more than filtering by date**
@@ -495,7 +492,7 @@ The project plan also identifies several significant research risks, including e
 
 The contingency plan appropriately recognises that negative research results remain reportable.
 
-W1986734_20223216.pdf
+[[W1986734_20223216.pdf]]
 
 **Needs improvement**
 The computational and integration feasibility of the fundamental agent is not convincingly established.
@@ -542,11 +539,11 @@ The ethics declaration identifies historical-data analysis, third-party pretrain
 
 It explicitly excludes live trading, human participants and operational deployment.
 
-CSE_UG_Ethics_Declaration_W1986734_20223216.pdf
+[[CSE_UG_Ethics_Declaration_W1986734_20223216.pdf]]
 
 The form is signed on **5 November 2026** and records Class 1 sign-off.
 
-CSE_UG_Ethics_Declaration_W1986734_20223216.pdf
+[[CSE_UG_Ethics_Declaration_W1986734_20223216.pdf]]
 
 **Needs improvement**
 The responsible-practice analysis should more critically examine the potential consequences of releasing financial prediction outputs.
@@ -634,7 +631,7 @@ Slide 20 describes a detailed verification process for AI-assisted literature tr
 
 The presentation also includes a Harvard-style reference list containing 12 sources selected from the 59 reportedly reviewed papers.
 
-W1986734_20223216.pdf
+[[W1986734_20223216.pdf]]
 
 **Needs improvement**
 Despite the strong reported literature-management process, the submitted presentation itself contains significant referencing weaknesses.
