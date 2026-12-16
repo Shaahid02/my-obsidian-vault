@@ -27,16 +27,16 @@ This evaluation follows your supplied **Final-Year Research Project, Critical Co
 
 The following materials form the evidence base:
 
-|Material|Purpose of examination|
-|---|---|
-|`W1986734_20223216(2).pdf`|Final submitted 30-page Project Proposal|
-|`fyp-prototype(1).zip`|Actual implementation, architecture, algorithms and tests|
-|`FIXES.md`|Documented technical corrections and methodological amendments|
-|`README.md`|Architecture, implementation decisions, limitations and execution instructions|
-|Embedded Git repository|Development history and archived experimental evidence|
-|Archived experimental results|Baselines, ablations, statistical tests and sensitivity analysis|
-|Student's progress email|Verification of the reported December developments|
-|Previous research matrices|Original research gaps, methodological lineage and dataset strategy|
+| Material                      | Purpose of examination                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| [[W1986734_20223216.pdf]]     | Final submitted 30-page Project Proposal                                       |
+| `fyp-prototype(1).zip`        | Actual implementation, architecture, algorithms and tests                      |
+| `FIXES.md`                    | Documented technical corrections and methodological amendments                 |
+| `README.md`                   | Architecture, implementation decisions, limitations and execution instructions |
+| Embedded Git repository       | Development history and archived experimental evidence                         |
+| Archived experimental results | Baselines, ablations, statistical tests and sensitivity analysis               |
+| Student's progress email      | Verification of the reported December developments                             |
+| Previous research matrices    | Original research gaps, methodological lineage and dataset strategy            |
 
 I have retained the evidence from the preceding technical audit, reopened the implementation files and established a new research-significance-based scoring framework. The earlier Project Proposal marks are not used in calculating the implementation score.
 
@@ -82,7 +82,7 @@ The fundamental research problem is:
 
 The submitted proposal defines one main research question and two supporting questions. It proposes a common agent contract, a low-capacity orchestration operator, confidence alignment, liquidity-aware decision-making and controlled comparative evaluation.
 
-W1986734_20223216(2).pdf
+[[W1986734_20223216.pdf]]
 
 The primary technological contribution is **not** any of the following in isolation:
 
@@ -160,7 +160,7 @@ Each component below has five acceptance checkpoints. These are defined before a
 
 The smaller weighting for persistence-aware exposure control reflects its supporting status and the explicit allowance for reducing that experiment if project time becomes constrained. The proposal itself identifies persistence as the first candidate for scope reduction while protecting the orchestration mechanism.
 
-W1986734_20223216(2).pdf
+[[W1986734_20223216.pdf]]
 
 ## 5. Core implementation completion and quality matrix
 
@@ -349,7 +349,7 @@ Furthermore, `dev_universe()` in `poc/universe.py:41` selects securities using w
 
 The complete research dataset is described on page 15 of the proposal, including the absence of bid, ask and depth data.
 
-W1986734_20223216(2).pdf
+[[W1986734_20223216.pdf]]
 
 **Requirements to achieve 95/100**
 
@@ -607,7 +607,7 @@ The Fundamental Agent provides a substantially different evidence modality from 
 
 The original proposal specifically requires four heterogeneous agents, each with structural confidence.
 
-W1986734_20223216(2).pdf
+[[W1986734_20223216.pdf]]
 
 ### Recommended minimum viable Fundamental Agent
 
@@ -1109,7 +1109,7 @@ This represents a strong result for the tests executed, but not a fully verified
 
 The complete requirements traceability matrix has not been supplied. The original proposal reports 43 requirements and nine named requirements-based tests.
 
-W1986734_20223216(2).pdf
+[[W1986734_20223216.pdf]]
 
 The 69 skipped tests remain outstanding for independent verification.
 
