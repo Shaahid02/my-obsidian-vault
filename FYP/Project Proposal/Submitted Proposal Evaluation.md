@@ -368,7 +368,7 @@ A point-in-time retrieval layer alone cannot guarantee historically valid LLM pr
 
 The student proposes:
 
-\[ \operatorname{median}(\Delta_k)> \operatorname{IQR}(R_{B1,k}) \]
+$$\operatorname{median}(\Delta_k)> \operatorname{IQR}(R_{B1,k}) $$
 
 where the median improvement over equal weighting must exceed the interquartile range of equal-weight returns across the 16 folds.
 
